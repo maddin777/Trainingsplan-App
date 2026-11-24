@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M8: Widget (/PF2510/, /PF6490/) und dynamische App-Verknüpfungen (/PF6470/). -->
+<resources>
+    <string name="widget_description">Heutiger Tagestyp, Sätze je Übung und „+1 Satz" direkt auf dem Startbildschirm.</string>
+    <string name="widget_label">Trainingsplan – Heute</string>
+    <string name="widget_add">+1</string>
+    <string name="widget_add_cd">Satz erledigt: %1$s</string>
+    <string name="widget_type_deload">%1$s · Deload</string>
+    <string name="widget_paused_title">PAUSIERT</string>
+    <string name="widget_paused">Training pausiert.</string>
+    <string name="widget_no_sets">Heute keine verteilten Sätze.</string>
+    <string name="widget_next">Nächste Erinnerung %1$s</string>
+    <string name="widget_progress">%1$d von %2$d Sätzen</string>
+    <string name="widget_all_done">Tagesziel erreicht.</string>
+    <string name="widget_count">%1$d/%2$d</string>
+    <string name="widget_skipped">ausgelassen</string>
+    <string name="widget_more">+%1$d weitere in der App</string>
+    <string name="widget_logged">Gezählt: %1$s (%2$d/%3$d)</string>
+    <string name="shortcut_activity_short">Heute: %1$s</string>
+    <string name="shortcut_activity_long">Heute: %1$s melden</string>
+</resources>

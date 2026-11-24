@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M7 Soll-Umfang (/PF9080/): UI-Texte (deutsch). -->
+<resources>
+    <!-- Hilfe /PF6330/ -->
+    <string name="help_symbol">?</string>
+    <string name="help_open_a11y">Hilfe: %1$s</string>
+    <string name="help_techcheck_title">Technik-Check</string>
+    <string name="help_techcheck">Nach jedem dritten verteilten Satz (einstellbar) und an leichten Tagen einmal je Übung fragt die App kurz nach: Letzte Wiederholung langsam? Hüfte durchgehangen? Luft angehalten? Ein „Ja" ist ein Zeichen, dass die Satzgröße zu groß ist – ein Tipp senkt sie um eine Wiederholung.</string>
+    <string name="help_swap_title">Tag tauschen und Deload verschieben</string>
+    <string name="help_swap">Unter „Woche" kannst du zwei Tage (höchstens 7 Tage auseinander) tauschen – Schock- und Dichteblock-Übung wandern mit. „Auf morgen verschieben" tauscht heute und morgen. „Deload vorziehen" macht die laufende oder nächste Woche zur Deload-Woche, „Deload verschieben" schiebt die berechnete Deload-Woche um eine Woche. Alles ist rückgängig zu machen.</string>
+    <string name="help_reminders_title">Erinnerungen und Hinweise</string>
+    <string name="help_reminders">Satz-Erinnerungen kommen nur in deinen Zeitfenstern, nie in Ruhezeiten oder vor festen Terminen. Morgens gibt es einen kurzen Hinweis auf den Tag, sonntagabends die Wochenauswertung, und offene Max-Tests werden nach einigen Tagen erinnert. Wurde die App beendet („Stopp erzwingen"), löscht Android alle Erinnerungen – dann zeigt „Heute" einen Hinweis, und die Erinnerungen werden neu gestellt.</string>
+
+    <!-- Stoppuhr /PF5730/ -->
+    <string name="sw_title">Stoppuhr</string>
+    <string name="sw_open">Stoppuhr starten</string>
+    <string name="sw_start">Start</string>
+    <string name="sw_hint">Die Einheit wird sofort als „läuft" gespeichert. Nach „Stopp" kannst du Dauer und Intensität bestätigen.</string>
+    <string name="sw_paused">Pausiert</string>
+    <string name="sw_stop">Stopp</string>
+    <string name="sw_discard">Verwerfen</string>
+
+    <!-- Technik-Check /PF5360/ -->
+    <string name="tc_title">Technik-Check · %1$s</string>
+    <string name="tc_q_slow">Letzte Wiederholung langsam?</string>
+    <string name="tc_q_hip">Hüfte durchgehangen?</string>
+    <string name="tc_q_breath">Luft angehalten oder gepresst?</string>
+    <string name="tc_yes">Ja</string>
+    <string name="tc_no">Nein</string>
+    <string name="tc_rir">Reserve (optional): Wie viele Wiederholungen wären noch gegangen?</string>
+    <string name="tc_save">Speichern</string>
+    <string name="tc_later">Später</string>
+    <string name="tc_manual">Technik-Check</string>
+    <string name="tc_suggest_title">Satzgröße senken?</string>
+    <string name="tc_suggest_text">Die Technik leidet – Vorschlag: %1$s mit %2$d Wiederholungen je Satz (manuelle Satzgröße).</string>
+    <string name="tc_apply">Übernehmen</string>
+    <string name="tc_no_thanks">Nein danke</string>
+
+    <!-- Allgemein -->
+    <string name="m7_invalid">Nicht möglich – bitte Auswahl prüfen.</string>
+    <string name="m7_saved">Gespeichert.</string>
+
+    <!-- Tag tauschen /PF5050/ -->
+    <string name="swap_action">Tag tauschen</string>
+    <string name="swap_title">Tag tauschen</string>
+    <string name="swap_text">Zwei Tage wählen (ab heute, höchstens 7 Tage auseinander). Schock- und Dichteblock-Übung wandern mit dem Tagestyp.</string>
+    <string name="swap_confirm">Tauschen</string>
+    <string name="swap_done">Tage getauscht.</string>
+    <string name="swap_done_warnings">Getauscht – Achtung: %1$s</string>
+    <string name="swap_moved_tomorrow">Auf morgen verschoben (heute und morgen getauscht).</string>
+    <string name="action_move_tomorrow">Verschieben</string>
+    <string name="warn_short_consecutive">zwei schwere Tage hintereinander</string>
+    <string name="warn_short_shock">zu viele Schock-Einheiten</string>
+    <string name="warn_short_no_rest">kein Ruhetag</string>
+    <string name="warn_short_appointment">schwer am Termin-Tag</string>
+    <string name="warn_short_zero_rir">Reserve 0</string>
+    <string name="warn_short_other">Hinweis</string>
+
+    <!-- Deload vorziehen/verschieben /PF5620/ -->
+    <string name="deload_shift_title">Deload</string>
+    <string name="deload_next">Nächste Deload-Woche ab %1$s.</string>
+    <string name="deload_none">Keine Deload-Woche in den nächsten 12 Wochen (Deload aus?).</string>
+    <string name="deload_pull_this">Diese Woche Deload</string>
+    <string name="deload_pull_next">Nächste Woche Deload</string>
+    <string name="deload_postpone">Deload verschieben</string>
+    <string name="deload_override_on">Woche ab %1$s: Deload vorgezogen</string>
+    <string name="deload_override_off">Woche ab %1$s: Deload verschoben</string>
+
+    <!-- Termin verschieben /PF5760/ -->
+    <string name="move_action">Verschieben</string>
+    <string name="move_title">%1$s verschieben</string>
+    <string name="move_date">Datum</string>
+    <string name="move_start">Beginn</string>
+    <string name="move_duration">Dauer</string>
+    <string name="move_confirm">Verschieben</string>
+    <string name="week_appointment_moved">%1$s verschoben auf %2$s %3$s</string>
+    <string name="week_appointment_moved_in">%1$s %2$s–%3$s (verschoben vom %4$s)</string>
+
+    <!-- Heute -->
+    <string name="banner_lowered_reverted_named">%1$s hat nicht stattgefunden – Tagestyp wieder %2$s.</string>
+    <string name="banner_interrupted">Erinnerungen waren unterbrochen (zuletzt aktiv am %1$s) – vermutlich wurde die App beendet. Sie sind jetzt wieder gestellt.</string>
+    <string name="followup_unconfirmed">Unbestätigt: Hat %1$s am %2$s stattgefunden?</string>
+    <string name="followup_yes">Ja</string>
+    <string name="followup_no">Nicht stattgefunden</string>
+
+    <!-- Monatsauswertung Dichteblock /PF5490/ -->
+    <string name="density_progress_title">Fortschrittstest Dichteblock (28 Tage)</string>
+    <string name="density_progress_none">Noch keine zwei vergleichbaren Blöcke (gleiche Stufe, Satzgröße und Dauer) in den letzten 28 Tagen.</string>
+    <string name="density_progress_row">%1$s: von %2$d auf %3$d Sätze in denselben %4$d Minuten – %5$s</string>
+    <string name="density_progress_stronger">stärker geworden.</string>
+    <string name="density_progress_same">gleich geblieben.</string>
+    <string name="density_progress_less">weniger als zuletzt – auf Erholung achten.</string>
+    <string name="joints_deload">Deload vorziehen</string>
+
+    <!-- Daten: Zeitraum /LE915/ -->
+    <string name="data_range_from">Von</string>
+    <string name="data_range_to">Bis</string>
+    <string name="data_range_7">7 Tage</string>
+    <string name="data_range_30">30 Tage</string>
+    <string name="data_range_90">90 Tage</string>
+    <string name="data_range_365">1 Jahr</string>
+
+    <!-- Einstellungen: Ton /PF7950/, Staffelung /PF7995/, Gruppe zurücksetzen /PF7002/ -->
+    <string name="sound_default">Standard-Signalton</string>
+    <string name="sound_pick">Ton wählen</string>
+    <string name="sound_pick_title">Signalton</string>
+    <string name="sound_default_action">Standard</string>
+    <string name="reentry_days">bis %1$d Tage</string>
+    <string name="reentry_maxtest_toggle">Neue Max-Tests</string>
+    <string name="reset_custom_title">Eigene Einträge</string>
+    <string name="reset_custom_text">Die eingebauten Einträge werden auf Standard gesetzt. Sollen deine eigenen Zusatzeinträge deaktiviert werden? Sie bleiben gespeichert.</string>
+    <string name="reset_custom_text_delete">Zeitfenster „Alle Tage" und Nachtruhe werden auf Standard gesetzt. Sollen deine eigenen weiteren Zeitfenster und Ruhezeiten entfernt werden?</string>
+    <string name="reset_custom_yes">Ja</string>
+    <string name="reset_custom_no">Nein, behalten</string>
+
+    <!-- Ersteinrichtung /PF6340/ -->
+    <string name="onb_back">Zurück</string>
+    <string name="onb_first_day">Erster Tag der Woche</string>
+    <string name="onb_plan_title">Wochenplan</string>
+    <string name="onb_plan_text">Standard: Mo schwer · Di mittel · Mi leicht · Do Ruhe · Fr leicht · Sa schwer · So mittel. Achte auf leichte Tage zwischen schweren Tagen. Später unter „Woche → Bearbeiten" änderbar.</string>
+    <string name="onb_boxing_title">Feste Termine</string>
+    <string name="onb_boxing_text">An Tagen mit einem festen Termin (z. B. Boxen) kommen vorher keine Erinnerungen, und es gibt den Hinweis, Schultern und Arme zu schonen.</string>
+    <string name="onb_boxing_active">%1$s aktiv</string>
+    <string name="onb_buffer_before">Puffer vorher</string>
+    <string name="onb_buffer_after">Puffer nachher</string>
+    <string name="onb_windows_title">Zeitfenster und Ruhezeiten</string>
+    <string name="onb_windows_text">Satz-Erinnerungen kommen nur in diesen Zeitfenstern. Weitere Fenster und Ruhezeiten unter Einstellungen → Benachrichtigungen.</string>
+    <string name="onb_window_n">Zeitfenster %1$d</string>
+    <string name="onb_night">Nachtruhe</string>
+    <string name="onb_stages_title">Startstufen und Max-Tests</string>
+    <string name="onb_stages_text">Wähle die Stufe, auf der du beginnst, und trage saubere Wiederholungen ein, wenn du jetzt testen willst. Leer lassen = Max-Test später (Hinweis in „Heute").</string>
+    <string name="onb_pull_pullup">Stufe: Klimmzüge (laut Ausstattung).</string>
+    <string name="onb_pull_row">Stufe: Rudern unter dem Tisch (laut Ausstattung).</string>
+    <string name="onb_max_field">Max-Test: saubere Wiederholungen</string>
+    <string name="onb_max_later">Leer = später testen</string>
+</resources>

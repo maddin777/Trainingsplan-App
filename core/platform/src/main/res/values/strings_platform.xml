@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- /PF6410/–/PF6440/, Anhang C: Benachrichtigungstexte (deutsch). -->
+<resources>
+    <!-- Kanäle /PF6410/ -->
+    <string name="channel_sets">Satz-Erinnerungen</string>
+    <string name="channel_sets_desc">Erinnerungen an verteilte Sätze mit Erledigt/Später/Heute auslassen.</string>
+    <string name="channel_timer_ongoing">Laufender Timer</string>
+    <string name="channel_timer_ongoing_desc">Dauerhafte Anzeige während Dichteblock und Pausen.</string>
+    <string name="channel_timer_alert">Timer-Signale</string>
+    <string name="channel_timer_alert_desc">Pausenende und Ende des Dichteblocks.</string>
+    <string name="channel_hints">Hinweise</string>
+    <string name="channel_hints_desc">Morgen-Hinweis, Max-Test, Wochenauswertung, Backup, Zuverlässigkeit.</string>
+    <string name="channel_activities">Fremdeinheiten</string>
+    <string name="channel_activities_desc">Nachfrage nach geplanten Einheiten, laufende Stoppuhr.</string>
+
+    <!-- Satz-Erinnerung /PF6420/ -->
+    <string name="notif_set_title">%1$s – %2$d Wdh.</string>
+    <string name="notif_set_text">Satz %1$d von %2$d · Stufe %3$s. Sauber bleiben – aufhören, bevor es schwer wird.</string>
+    <string name="notif_set_text_first">Faustregel: Könntest du den Satz in %1$d Minuten gleich gut wiederholen? Wenn nicht: zu viel.</string>
+    <string name="notif_set_group">%1$d Übungen fällig</string>
+    <string name="notif_action_done">Erledigt</string>
+    <string name="notif_action_snooze">Später (%1$d Min)</string>
+    <string name="notif_action_skip">Heute auslassen</string>
+    <string name="notif_done_title">Gezählt: %1$s %2$d/%3$d</string>
+    <string name="notif_done_early">Gezählt – weniger als %1$d Min seit dem letzten Satz. Lieber kurz warten.</string>
+    <string name="notif_snoozed">Erinnerung um %1$s</string>
+    <string name="notif_skipped">Heute keine weiteren Erinnerungen für %1$s.</string>
+    <string name="notif_expired">Erinnerung ist älter als 12 Stunden – zum Öffnen tippen.</string>
+
+    <!-- Timer /PF6430/, /PF6440/ -->
+    <string name="timer_density">Dichteblock</string>
+    <string name="timer_ladder_rest">Pause · Leitern</string>
+    <string name="timer_shock_rest">Pause · Schockmethode</string>
+    <string name="timer_stopwatch">Stoppuhr</string>
+    <string name="timer_running">Läuft</string>
+    <string name="timer_paused">Pausiert</string>
+    <string name="timer_action_pause">Pause</string>
+    <string name="timer_action_resume">Weiter</string>
+    <string name="timer_action_stop">Stopp</string>
+    <string name="timer_rest_over">Pause vorbei</string>
+    <string name="timer_rest_over_text">Weiter mit dem nächsten Schritt.</string>
+    <string name="timer_density_pre">Dichteblock endet gleich.</string>
+    <string name="timer_density_done">Dichteblock fertig</string>
+    <string name="timer_density_done_text">Zeit ist um – Ergebnis ansehen.</string>
+    <string name="timer_ended_during_reboot">Timer während eines Neustarts beendet.</string>
+
+    <!-- Backup-Erinnerung /PF6460/, /LE920/ -->
+    <string name="notif_backup_title">Zeit für ein Backup</string>
+    <string name="notif_backup_never">Noch keine Sicherung vorhanden.</string>
+    <plurals name="notif_backup_days">
+        <item quantity="one">Letzte Sicherung vor %1$d Tag.</item>
+        <item quantity="other">Letzte Sicherung vor %1$d Tagen.</item>
+    </plurals>
+    <string name="notif_backup_action">Jetzt sichern</string>
+
+    <!-- M7: Hinweise /PF6450/, /PF6460/, Anhang C -->
+    <string name="notif_morning_title">Heute: %1$s</string>
+    <string name="notif_morning_rest">Erholung. Genug essen, Protein über den Tag verteilt, gut schlafen.</string>
+    <string name="notif_morning_shock">Schock (%1$s)</string>
+    <string name="notif_morning_ladder">Leitern</string>
+    <string name="notif_morning_bss">Split Squats</string>
+    <string name="notif_morning_density">Dichteblock (%1$s)</string>
+    <string name="notif_morning_tech">Technik-Check</string>
+    <string name="notif_morning_gtg">%1$d Sätze je Übung über den Tag</string>
+    <string name="notif_morning_free">Kein fester Block.</string>
+    <string name="notif_action_open">Öffnen</string>
+    <string name="day_heavy_caps">SCHWER</string>
+    <string name="day_medium_caps">MITTEL</string>
+    <string name="day_light_caps">LEICHT</string>
+    <string name="day_rest_caps">RUHETAG</string>
+    <string name="notif_maxtest_title">Max-Test offen</string>
+    <string name="notif_maxtest_text">Bitte neu testen: %1$s.</string>
+    <string name="notif_maxtest_text_deload">Nach der Deload-Woche: %1$s neu testen.</string>
+    <string name="notif_and">" und "</string>
+    <string name="notif_maxtest_now">Jetzt testen</string>
+    <string name="notif_maxtest_later">Später</string>
+    <string name="notif_review_title">Deine Woche</string>
+    <string name="notif_review_text">%1$d von %2$d Tagen erledigt%3$s. Wie fühlen sich Ellbogen, Brust und Schultern an?</string>
+    <string name="notif_review_density">" · Dichteblock %1$s Sätze"</string>
+    <string name="notif_review_action">Auswertung öffnen</string>
+    <string name="notif_followup_title">Hat %1$s stattgefunden?</string>
+    <string name="notif_followup_text">Geplant %1$s, %2$d Min.</string>
+    <string name="notif_followup_yes">Ja</string>
+    <string name="notif_followup_no">Nicht stattgefunden</string>
+    <string name="notif_followup_done_yes">Gespeichert: %1$s hat stattgefunden.</string>
+    <string name="notif_followup_done_no">Gespeichert: %1$s hat nicht stattgefunden.</string>
+    <string name="notif_tech_title">Kurzer Technik-Check · %1$s</string>
+    <string name="notif_tech_text">Letzte Wiederholung langsam, Hüfte durchgehangen oder Luft angehalten?</string>
+    <string name="notif_tech_ok">Technik ok</string>
+    <string name="notif_tech_issue">Auffällig</string>
+    <string name="timer_stopwatch_running">Stoppuhr läuft</string>
+</resources>

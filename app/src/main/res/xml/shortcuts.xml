@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- /PF2520/ Statische App-Verknüpfung „Satz abhaken" → Verteilte Sätze (dort 1 Tipp = 2 Tipps, /LQ040/). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="log_set"
+        android:shortcutLongLabel="@string/shortcut_log_set_long"
+        android:shortcutShortLabel="@string/shortcut_log_set">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="de.martin.trainingsplan.MainActivity"
+            android:targetPackage="de.martin.trainingsplan">
+            <extra
+                android:name="de.martin.trainingsplan.OPEN"
+                android:value="gtg" />
+        </intent>
+    </shortcut>
+</shortcuts>

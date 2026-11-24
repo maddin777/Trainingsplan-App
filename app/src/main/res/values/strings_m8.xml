@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M8 (Robustheit, Wunsch-Umfang): deutsche UI-Texte. -->
+<resources>
+    <!-- /PF3070/ Fehlerprotokoll -->
+    <string name="rel_errors_title">Fehlerprotokoll</string>
+    <string name="rel_errors_none">Keine Fehler protokolliert.</string>
+    <string name="rel_errors_count">%1$d Einträge · %2$d KB</string>
+    <string name="rel_errors_hint">Wird nur auf diesem Gerät gespeichert (logs/crash.txt, höchstens 256 KB, rotierend) und nie versendet.</string>
+    <string name="rel_errors_show">Anzeigen</string>
+    <string name="rel_errors_hide">Ausblenden</string>
+    <string name="rel_errors_export">Exportieren</string>
+    <string name="rel_errors_clear">Leeren</string>
+    <string name="rel_errors_clear_title">Fehlerprotokoll leeren?</string>
+    <string name="rel_errors_clear_text">Alle protokollierten Fehler werden gelöscht.</string>
+    <string name="rel_errors_exported">Fehlerprotokoll exportiert.</string>
+    <string name="rel_errors_export_failed">Export fehlgeschlagen.</string>
+
+    <!-- /PF6470/ dynamische App-Verknüpfung -->
+    <string name="quick_shortcut_done">Heute: %1$s gemeldet. Rückgängig über „Fremdeinheiten" oder den Hinweis in Heute.</string>
+
+    <!-- /PF5690/ Wellen-Hinweis -->
+    <string name="wave_hint_title">Wellen sind Absicht</string>
+    <string name="wave_hint_text">Nicht jeden Tag wie einen schweren Tag behandeln – die Wellen sind Absicht.</string>
+    <string name="wave_hint_detail">An %1$d mittleren/leichten Tagen der letzten 14 Tage deutlich mehr als geplant trainiert.</string>
+    <string name="wave_hint_ok">Verstanden</string>
+
+    <!-- /PF5760/ Termin verschieben auch in Heute -->
+    <string name="today_move_appointment">Verschieben</string>
+
+    <!-- /PF5490/ Tempo-Variante -->
+    <string name="density_tempo_active">Tempo %1$d-%2$d: Signale „runter" · „unten" · „hoch"</string>
+    <string name="density_tempo_down">RUNTER</string>
+    <string name="density_tempo_bottom">UNTEN</string>
+    <string name="density_tempo_up">HOCH</string>
+
+    <!-- /PF5580/ /PF6310/ Bearbeiten-Modus Übungen -->
+    <string name="ex_edit">Bearbeiten</string>
+    <string name="ex_edit_done">Fertig</string>
+    <string name="ex_new">Neue Übung</string>
+    <string name="ex_new_title">Neue Übung anlegen</string>
+    <string name="ex_name">Name</string>
+    <string name="ex_movement">Bewegung</string>
+    <string name="ex_first_stage">Erste Stufe</string>
+    <string name="ex_gtg_capable">Für verteilte Sätze</string>
+    <string name="ex_rename">Umbenennen</string>
+    <string name="ex_rename_title">Umbenennen</string>
+    <string name="ex_move_up">Nach oben</string>
+    <string name="ex_move_down">Nach unten</string>
+    <string name="ex_deactivate">Deaktivieren</string>
+    <string name="ex_activate">Aktivieren</string>
+    <string name="ex_delete">Löschen</string>
+    <string name="ex_inactive">inaktiv</string>
+    <string name="ex_custom">eigene</string>
+    <string name="ex_stage_add">Stufe hinzufügen</string>
+    <string name="ex_stage_add_title">Neue Stufe (wird schwerste Stufe)</string>
+    <string name="ex_saved">Gespeichert.</string>
+    <string name="ex_deleted">Gelöscht.</string>
+    <string name="ex_deactivated_instead">Es gibt Protokolle dazu – stattdessen deaktiviert.</string>
+    <string name="ex_err_name_empty">Bitte einen Namen eingeben.</string>
+    <string name="ex_err_name_too_long">Höchstens 40 Zeichen.</string>
+    <string name="ex_err_name_duplicate">Dieser Name ist schon vergeben.</string>
+    <string name="ex_err_not_found">Nicht gefunden.</string>
+    <string name="ex_err_builtin">Eingebaute Einträge können nur deaktiviert werden.</string>
+    <string name="ex_err_last_stage">Mindestens eine Stufe muss aktiv bleiben.</string>
+    <string name="ex_edit_hint">Eingebaute Übungen und Stufen lassen sich umbenennen und deaktivieren. Eigene Einträge lassen sich löschen, solange keine Protokolle darauf verweisen.</string>
+</resources>

@@ -1,0 +1,20 @@
+.gradle/
+build/
+**/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+# /PF2620/ Release-Signatur: Keystore und Passwörter nie einchecken
+keystore.properties
+*.jks
+*.keystore
+
+# claude-harness
+.harness/state.json
+.harness/state.tmp*
+.harness/trace.jsonl
+.harness/trace.old.jsonl
+.harness/check.log
+.claude/settings.json.bak-harness

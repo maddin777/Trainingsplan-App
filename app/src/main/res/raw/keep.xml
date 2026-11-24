@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dynamisch per Name gelesene Ressourcen (TextResolver) vor dem Ressourcen-Shrinker schützen. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/exercise_*,@string/stage_*,@string/activity_*,@string/appointment_*,@string/setting_*,@string/opt_*,@string/group_*" />

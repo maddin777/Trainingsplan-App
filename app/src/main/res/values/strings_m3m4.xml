@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M3/M4: Erinnerungen, Zuverlässigkeit, Ersteinrichtung, Termine, geführte Einheiten (Pflichtenheft Kap. 6, Anhang C). -->
+<resources>
+    <string name="shortcut_log_set">Satz abhaken</string>
+    <string name="shortcut_log_set_long">Verteilten Satz abhaken</string>
+
+    <!-- Heute: Erinnerungen und Zuverlässigkeit (/PF6210/, /PF2330/, /PF2430/) -->
+    <string name="today_next_reminder">Nächste Erinnerung um %1$s</string>
+    <string name="today_no_more_reminders">Heute keine weiteren Satz-Erinnerungen.</string>
+    <string name="today_unscheduled">Noch %1$d Sätze ohne Erinnerung – Zeitfenster zu knapp.</string>
+    <string name="banner_notifications_off">Erinnerungen sind aus – Benachrichtigungen erlauben.</string>
+    <string name="banner_exact_off">Erinnerungen können sich verspäten.</string>
+    <string name="banner_delays">Einige Erinnerungen kamen über 5 Minuten zu spät. Einstellungen prüfen?</string>
+    <string name="action_allow">Erlauben</string>
+    <string name="action_check">Prüfen</string>
+    <string name="action_dismiss">Ausblenden</string>
+    <string name="today_appointment_suspended">%1$s %2$s–%3$s Uhr – heute ausgesetzt</string>
+    <string name="action_suspend_appointment">Heute aussetzen</string>
+    <string name="action_restore_appointment">Wieder einsetzen</string>
+    <string name="week_appointment_suspended">%1$s ausgesetzt</string>
+    <string name="dialog_appointment_title">%1$s am %2$s</string>
+    <string name="dialog_appointment_suspend_text">Termin für dieses Datum aussetzen? Erinnerungen dürfen dann auch abends kommen. Verschieben folgt später.</string>
+    <string name="dialog_appointment_restore_text">Termin ist für dieses Datum ausgesetzt. Wieder einsetzen?</string>
+    <string name="action_suspend">Aussetzen</string>
+    <string name="today_running_session">Einheit läuft: %1$s</string>
+    <string name="action_continue">Fortsetzen</string>
+
+    <!-- Zuverlässigkeit (/PF2420/) -->
+    <string name="rel_intro">Damit Satz-Erinnerungen pünktlich kommen, sollten alle Punkte grün sein. Alle Texte und Einstellungen liegen offline auf dem Gerät.</string>
+    <string name="rel_ok">OK</string>
+    <string name="rel_problem">Prüfen</string>
+    <string name="rel_notifications">Benachrichtigungen erlaubt</string>
+    <string name="rel_exact">Exakte Alarme erlaubt</string>
+    <string name="rel_battery">Akku-Optimierung ausgenommen</string>
+    <string name="rel_battery_hint">Ohne Ausnahme bleibt alles nutzbar; manche Hersteller beenden die App aber im Hintergrund.</string>
+    <string name="rel_channel">Kanal „Satz-Erinnerungen“ nicht stummgeschaltet</string>
+    <string name="rel_manufacturer">Hersteller: %1$s</string>
+    <string name="rel_open_settings">Einstellung öffnen</string>
+    <string name="rel_request_permission">Berechtigung anfragen</string>
+    <string name="rel_delays_title">Verspätung der letzten 7 Tage</string>
+    <string name="rel_delays">%1$d Erinnerungen · Median %2$d s · Maximum %3$d s · über 5 Min: %4$d</string>
+    <string name="rel_delays_none">Noch keine Erinnerungen ausgelöst.</string>
+    <string name="rel_next">Nächster Alarm: %1$s</string>
+    <string name="rel_help_samsung">Samsung: Einstellungen → Akku → Hintergrundnutzungslimits → App zu „Nie im Standby“ hinzufügen.</string>
+    <string name="rel_help_xiaomi">Xiaomi/HyperOS: App-Info → Akku → „Keine Einschränkungen“; zusätzlich „Autostart“ erlauben.</string>
+    <string name="rel_help_huawei">Huawei: Akku → App-Start → App manuell verwalten und alle Schalter aktivieren.</string>
+    <string name="rel_help_oppo">Oppo/OnePlus/Realme: App-Info → Akkunutzung → „Hintergrundaktivität erlauben“ und Autostart aktivieren.</string>
+    <string name="rel_help_generic">Allgemein: App-Info → Akku → „Nicht eingeschränkt“ bzw. „Nicht optimieren“.</string>
+
+    <!-- Ersteinrichtung (/PF6340/, minimal) -->
+    <string name="onb_welcome_title">Willkommen</string>
+    <string name="onb_welcome_text">Diese App plant dein Körpergewichtstraining nach der „Dreckigen Methode“: verteilte Sätze, Leitern, Dichteblock und Schockmethode in Wellen. Sie ist kein Medizinprodukt und ersetzt keine ärztliche Beratung. Alle Daten bleiben auf diesem Gerät – es gibt keine Internetverbindung und kein Konto.</string>
+    <string name="onb_accept">Verstanden</string>
+    <string name="onb_start_title">Programmstart</string>
+    <string name="onb_start_text">Ab diesem Datum zählen Programmwochen und Deload-Rhythmus.</string>
+    <string name="onb_start_value">Startdatum: %1$s</string>
+    <string name="onb_minus_week">− 1 Woche</string>
+    <string name="onb_plus_week">+ 1 Woche</string>
+    <string name="onb_today">Heute</string>
+    <string name="onb_bar_title">Ausstattung</string>
+    <string name="onb_bar_question">Klimmzugstange vorhanden?</string>
+    <string name="onb_bar_yes">Ja – Klimmzüge</string>
+    <string name="onb_bar_no">Nein – Rudern unter dem Tisch</string>
+    <string name="onb_permissions_title">Erinnerungen</string>
+    <string name="onb_permissions_text">Damit Satz-Erinnerungen pünktlich kommen, braucht die App Benachrichtigungen und am besten eine Ausnahme von der Akku-Optimierung.</string>
+    <string name="onb_allow_notifications">Benachrichtigungen erlauben</string>
+    <string name="onb_battery">Akku-Ausnahme anfragen</string>
+    <string name="onb_finish">Fertig</string>
+    <string name="onb_next">Weiter</string>
+    <string name="onb_skip">Überspringen</string>
+    <string name="onb_step">Schritt %1$d von %2$d</string>
+
+    <!-- Tabellen-Einstellungen (/PF7110/–/PF7160/, /PF7942/–/PF7946/) -->
+    <string name="title_appointments">Feste Termine</string>
+    <string name="title_windows">Zeitfenster und Ruhezeiten</string>
+    <string name="appt_active">Aktiv</string>
+    <string name="appt_days">Wochentage</string>
+    <string name="appt_start">Beginn</string>
+    <string name="appt_end">Ende</string>
+    <string name="appt_buffer_before">Puffer vor</string>
+    <string name="appt_buffer_after">Puffer nach</string>
+    <string name="appt_name">Name</string>
+    <string name="appt_add">Termin hinzufügen</string>
+    <string name="appt_delete">Termin löschen</string>
+    <string name="appt_new_name">Neuer Termin</string>
+    <string name="win_windows">Zeitfenster (%1$s)</string>
+    <string name="win_add">Fenster hinzufügen</string>
+    <string name="win_delete">Fenster löschen</string>
+    <string name="win_scope">Gilt für</string>
+    <string name="win_quiet">Ruhezeiten</string>
+    <string name="win_night">Nachtruhe</string>
+    <string name="win_custom">Weitere Ruhezeit</string>
+    <string name="win_quiet_add">Ruhezeit hinzufügen</string>
+    <string name="win_quiet_delete">Ruhezeit löschen</string>
+    <string name="win_range">%1$s – %2$s</string>
+    <string name="scope_all">Alle Tage</string>
+    <string name="scope_weekday">Werktage</string>
+    <string name="scope_weekend">Wochenende</string>
+    <string name="table_open_appointments">Feste Termine bearbeiten (/LE110/–/LE160/)</string>
+    <string name="table_open_windows">Zeitfenster und Ruhezeiten bearbeiten (/LE942/–/LE946/)</string>
+    <string name="weekday_short_1">Mo</string>
+    <string name="weekday_short_2">Di</string>
+    <string name="weekday_short_3">Mi</string>
+    <string name="weekday_short_4">Do</string>
+    <string name="weekday_short_5">Fr</string>
+    <string name="weekday_short_6">Sa</string>
+    <string name="weekday_short_7">So</string>
+
+    <!-- Timer-Leiste (/PF6130/) -->
+    <string name="timerbar_text">%1$s · %2$s</string>
+    <string name="timer_kind_density">Dichteblock</string>
+    <string name="timer_kind_ladder">Pause Leitern</string>
+    <string name="timer_kind_shock">Pause Schock</string>
+    <string name="timer_kind_stopwatch">Stoppuhr</string>
+    <string name="action_pause_timer">Pause</string>
+    <string name="action_resume_timer">Weiter</string>
+
+    <!-- Gemeinsam für Einheiten -->
+    <string name="session_abort">Einheit abbrechen</string>
+    <string name="dialog_abort_title">Einheit abbrechen?</string>
+    <string name="dialog_abort_text">Bisher Gespeichertes bleibt erhalten.</string>
+    <string name="action_abort">Abbrechen bestätigen</string>
+    <string name="action_keep">Weitermachen</string>
+    <string name="rir_title">Reserve</string>
+    <string name="rir_question">Wie viele saubere Wiederholungen wären noch gegangen? (0 = Muskelversagen)</string>
+    <string name="rir_skip">Ohne Angabe abschließen</string>
+    <string name="rest_remaining">Pause: %1$s</string>
+    <string name="action_skip_rest">Pause überspringen</string>
+    <string name="action_start_rest">Pause starten</string>
+    <string name="session_done">Erledigt</string>
+    <string name="tech_hint_title">Technikhinweis</string>
+    <string name="action_next_ladders">Weiter zu Leitern</string>
+    <string name="action_next_bss">Weiter zu Split Squats</string>
+    <string name="action_to_today">Zur Tagesübersicht</string>
+    <string name="action_start">Starten</string>
+
+    <!-- Schock (/PF6240/) -->
+    <string name="shock_no_cardio">Kein Konditionstraining – wenige Wiederholungen, volle Pause.</string>
+    <string name="shock_set_of">Satz %1$d von %2$d</string>
+    <string name="shock_target">Ziel: %1$d Wdh.</string>
+    <string name="shock_counter_a11y">Wiederholung zählen, bisher %1$d</string>
+    <string name="shock_explosiveness">Explosivität lässt nach – Satz beenden</string>
+    <string name="shock_set_row">Satz %1$d: %2$d Wdh.</string>
+    <string name="shock_week_limit">%1$d Schock-Einheiten diese Woche – empfohlen sind höchstens %2$d.</string>
+    <string name="shock_ladders_first">Leitern wurden heute schon begonnen – Schockmethode gehört an den Anfang.</string>
+    <string name="shock_exercise">Übung</string>
+    <string name="shock_locked">gesperrt</string>
+    <string name="shock_foundation">%1$d von %2$d Wochen Grundlagenarbeit</string>
+    <string name="shock_unlock">Manuell freischalten</string>
+    <string name="shock_unlock_title">Niedersprung freischalten?</string>
+    <string name="shock_unlock_text">Der Niedersprung belastet Sehnen und Gelenke stark. Empfohlen sind zuerst mehrere Wochen Grundlagenarbeit. Trotzdem freischalten?</string>
+    <string name="shock_unlock_confirm">Freischalten</string>
+    <string name="shock_tech_jump_squat">Weich landen, Knie über den Zehenspitzen, sofort wieder abspringen.</string>
+    <string name="shock_tech_pushup">Explosiv hochdrücken, die Hände heben kurz ab. Erleichterung: %1$s.</string>
+    <string name="shock_tech_depth">Von einer Stufe (%1$d cm) herunterfallen lassen, weich landen und sofort hochspringen.</string>
+    <string name="shock_done">Schockmethode erledigt: %1$d Sätze.</string>
+
+    <!-- Leitern (/PF6250/) -->
+    <string name="ladder_position">Leiter %1$d von %2$d · Sprosse %3$d von %4$d</string>
+    <string name="ladder_movement">%1$s · %2$s</string>
+    <string name="ladder_rung_done">Sprosse erledigt (%1$d Wdh.)</string>
+    <string name="ladder_less">Weniger geschafft</string>
+    <string name="ladder_reduce">Oberste Sprosse reduzieren</string>
+    <string name="ladder_reduce_title">Oberste Sprosse reduzieren?</string>
+    <string name="ladder_reduce_text">Neue oberste Sprosse: %1$d.</string>
+    <string name="ladder_reduce_apply">Für die restlichen Leitern übernehmen?</string>
+    <string name="ladder_reduce_apply_yes">Für alle übernehmen</string>
+    <string name="ladder_reduce_apply_no">Nur diese Leiter</string>
+    <string name="ladder_clean_reps">Saubere Wiederholungen bei Sprosse %1$d</string>
+    <string name="ladder_order">Reihenfolge</string>
+    <string name="ladder_shock_first">Schockmethode zuerst – sie braucht Frische.</string>
+    <string name="ladder_prev">Vorwoche (%1$s)</string>
+    <string name="ladder_prev_row">%1$s: %2$d Wdh. · %3$d Leitern · oberste Sprosse %4$d</string>
+    <string name="ladder_prev_other_stage">andere Stufe – kein direkter Vergleich</string>
+    <string name="ladder_prev_none">Keine abgeschlossene Leiter-Einheit vor dieser Woche.</string>
+    <string name="ladder_summary">%1$s: %2$d Wdh.</string>
+    <string name="ladder_ready">%1$d Leitern je Bewegung · Drücken bis %2$d · Ziehen bis %3$d</string>
+
+    <!-- BSS (/PF6260/) -->
+    <string name="bss_left">Links</string>
+    <string name="bss_right">Rechts</string>
+    <string name="bss_target">Ziel: %1$d Wdh. je Satz · 1–3 Wdh. in Reserve</string>
+    <string name="bss_set_a11y">%1$s Satz %2$d</string>
+    <string name="bss_tech">Hinterer Fuß auf Stuhl oder Sofa, hinteres Knie fast am Boden; bei Gleichgewichtsproblemen eine Hand an die Wand.</string>
+
+    <!-- Dichteblock (/PF6270/) -->
+    <string name="density_valid_sets">%1$d gültige Sätze</string>
+    <string name="density_tap_a11y">Satz zählen, bisher %1$d gültige Sätze</string>
+    <string name="density_tap">Satz geschafft</string>
+    <string name="density_set_size">Satzgröße %1$d</string>
+    <string name="density_set_size_side">Satzgröße %1$d je Bein</string>
+    <string name="density_duration">Dauer %1$d Min</string>
+    <string name="density_prev">Vorwoche: %1$d Sätze · %2$d Wdh. · %3$d Min</string>
+    <string name="density_diff">%1$+d</string>
+    <string name="density_not_comparable">Satzgröße/Übung/Dauer geändert – kein direkter Vergleich</string>
+    <string name="density_paused_hint">Timer pausiert</string>
+    <string name="density_sets">Sätze</string>
+    <string name="density_set_row">#%1$d · %2$s</string>
+    <string name="density_counts">zählt</string>
+    <string name="density_counts_not">zählt nicht</string>
+    <string name="density_after_end">nach Ende</string>
+    <string name="density_end">Dichteblock fertig: %1$d gültige Sätze.</string>
+    <string name="density_pause">Pause</string>
+    <string name="density_resume">Weiter</string>
+    <string name="density_finish_early">Jetzt beenden</string>
+    <string name="density_set_counted">Satz gezählt</string>
+</resources>

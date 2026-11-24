@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M5/M6: Fremdeinheiten, Anpassungen, Pause, Warnungen, Verlauf, Auswertung, Daten, Hilfe (Anhang C). -->
+<resources>
+    <!-- Intensität / Belastung -->
+    <string name="intensity_light">leicht</string>
+    <string name="intensity_medium">mittel</string>
+    <string name="intensity_hard">hart</string>
+    <string name="load_none">keine</string>
+    <string name="load_light">leicht</string>
+    <string name="load_medium">mittel</string>
+    <string name="load_high">hoch</string>
+    <string name="area_legs">Beine</string>
+    <string name="area_push">Drücken</string>
+    <string name="area_pull_shoulders">Ziehen/Schultern</string>
+    <string name="area_core">Rumpf</string>
+    <string name="area_endurance">Ausdauer</string>
+    <string name="activity_status_planned">geplant</string>
+    <string name="activity_status_running">läuft</string>
+    <string name="activity_status_done">erledigt</string>
+    <string name="activity_status_not_happened">nicht stattgefunden</string>
+
+    <!-- Fremdeinheit erfassen/planen (/PF6350/) -->
+    <string name="act_choose_type">Art</string>
+    <string name="act_duration">Dauer</string>
+    <string name="act_duration_min">%1$d Min</string>
+    <string name="act_duration_field">Dauer in Minuten</string>
+    <string name="act_intensity">Intensität</string>
+    <string name="act_effort">Anstrengung: %1$d von 10</string>
+    <string name="act_date">Datum: %1$s</string>
+    <string name="act_time">Uhrzeit</string>
+    <string name="act_time_field">Uhrzeit (HH:MM)</string>
+    <string name="act_time_unknown">Uhrzeit unbekannt</string>
+    <string name="act_time_now">jetzt</string>
+    <string name="act_distance_km">Strecke in km</string>
+    <string name="act_distance_m">Strecke in m</string>
+    <string name="act_note">Notiz</string>
+    <string name="act_save">Speichern</string>
+    <string name="act_duplicate">Letzte duplizieren</string>
+    <string name="act_saved">Fremdeinheit gespeichert</string>
+    <string name="act_save_invalid">Bitte Art, Dauer und Uhrzeit prüfen.</string>
+    <string name="act_recovery_hint">Harte Einheit am Ruhetag bzw. in der Deload-Woche – denk an die Erholung.</string>
+    <string name="act_mark_done">Erledigt</string>
+    <string name="act_mark_not_happened">Nicht stattgefunden</string>
+    <string name="act_delete">Löschen</string>
+    <string name="act_delete_confirm">Fremdeinheit löschen?</string>
+    <string name="act_list_title">Einträge (gestern bis in 2 Wochen)</string>
+    <string name="act_list_empty">Noch keine Einträge.</string>
+    <string name="act_edit_title">Fremdeinheit bearbeiten</string>
+    <string name="act_new">Neue Fremdeinheit</string>
+    <string name="act_entry_row">%1$s · %2$s · %3$s · %4$s</string>
+    <string name="act_entry_no_time">ohne Uhrzeit</string>
+    <string name="act_disabled">Fremdeinheiten sind in den Einstellungen ausgeschaltet.</string>
+    <string name="act_quick_title">Heute: Fremdeinheit</string>
+    <string name="act_quick_added">%1$s für heute eingetragen</string>
+    <string name="act_more">Mehr…</string>
+    <string name="act_high_load">Hohe Belastung: %1$s</string>
+    <string name="act_unconfirmed">unbestätigt</string>
+    <string name="act_today_title">Fremdeinheiten heute</string>
+
+    <!-- Aktivitätsarten (/PF6370/) -->
+    <string name="types_add">Neue Aktivitätsart</string>
+    <string name="types_name">Name</string>
+    <string name="types_profile">Belastungsprofil</string>
+    <string name="types_typical_duration">Typische Dauer (Min)</string>
+    <string name="types_default_intensity">Standard-Intensität</string>
+    <string name="types_buffer_before">Puffer vorher (Min)</string>
+    <string name="types_buffer_after">Puffer nachher (Min)</string>
+    <string name="types_lowering">Absenkung um Stufen</string>
+    <string name="types_active">aktiv</string>
+    <string name="types_inactive">inaktiv</string>
+    <string name="types_summary">%1$d Min · Puffer %2$d/%3$d · Absenkung %4$d</string>
+    <string name="types_invalid">Ungültig: Name 1–30 Zeichen und eindeutig, Dauer 5–480, Puffer 0–300/0–180.</string>
+    <string name="types_deleted">Aktivitätsart gelöscht</string>
+    <string name="types_deactivated">Aktivitätsart hat Einträge – deaktiviert statt gelöscht</string>
+    <string name="types_new_name">Neue Aktivität</string>
+    <string name="types_color">Farbe</string>
+
+    <!-- Banner Anpassung (/PF5780/, /PF5790/, Anhang C) -->
+    <string name="banner_lowered">Tagestyp heute von %1$s auf %2$s gesenkt wegen %3$s.</string>
+    <string name="banner_lowered_reverted">Absenkung zurückgenommen – Tagestyp wieder %1$s.</string>
+    <string name="banner_lower_suggest">%1$s heute – Tagestyp auf %2$s senken?</string>
+    <string name="banner_raised">%1$s fällt aus – %2$s von %3$s auf %4$s angehoben.</string>
+    <string name="banner_raise_suggest">%1$s fällt aus – Tagestyp auf %2$s anheben?</string>
+    <string name="action_lower">Absenken</string>
+    <string name="action_raise">Anheben</string>
+    <string name="action_no">Nein</string>
+    <string name="action_details">Details</string>
+    <string name="banner_pause_since">Training pausiert seit %1$s (%2$s). Keine Erinnerungen, keine Wertung.</string>
+    <string name="banner_pause_until">Training pausiert %1$s bis %2$s (%3$s). Keine Erinnerungen, keine Wertung.</string>
+    <string name="banner_reduced">Reduzierter Modus: %1$d %% Volumen bis %2$s.</string>
+    <string name="banner_reduced_open">Reduzierter Modus: %1$d %% Volumen (unbefristet).</string>
+    <string name="reentry_title">Willkommen zurück</string>
+    <string name="reentry_text">%1$d Tage Pause. Vorschlag: %2$d Tage mit %3$d %% Volumen.</string>
+    <string name="reentry_text_max">%1$d Tage Pause. Vorschlag: %2$d Tage mit %3$d %% Volumen und neue Max-Tests.</string>
+    <string name="action_adjust">Anpassen</string>
+    <string name="action_decline">Ablehnen</string>
+    <string name="dropped_title">Entfallen (%1$d) – kein Nachholen, bei Bedarf selbst starten</string>
+    <string name="dropped_start">Trotzdem starten</string>
+
+    <!-- Belastungsabgleich (/PF5740/) -->
+    <string name="conflict_hint">Hohe Fremdbelastung (%1$s) – dieser Block beansprucht dieselben Bereiche.</string>
+    <string name="action_replace_exercise">Übung ersetzen</string>
+    <string name="action_reduce_volume">Volumen senken</string>
+    <string name="action_reset_block">Block wie geplant</string>
+    <string name="conflict_replace_title">Übung ohne Konflikt wählen</string>
+    <string name="block_volume_reduced">Volumen für heute gesenkt</string>
+
+    <!-- Pause und Anpassung (/PF6380/, /PF6480/) -->
+    <string name="pause_new_title">Training pausieren</string>
+    <string name="pause_until_end">bis ich es beende</string>
+    <string name="pause_3_days">3 Tage</string>
+    <string name="pause_1_week">1 Woche</string>
+    <string name="pause_custom">Zeitraum…</string>
+    <string name="pause_days_field">Anzahl Tage</string>
+    <string name="pause_reason">Grund</string>
+    <string name="pause_reason_illness">Krankheit</string>
+    <string name="pause_reason_vacation">Urlaub</string>
+    <string name="pause_reason_other">Sonstiges</string>
+    <string name="pause_reason_text">Freitext (optional)</string>
+    <string name="pause_start">Pause starten</string>
+    <string name="pause_active">Aktive Pause: seit %1$s · %2$s</string>
+    <string name="pause_active_until">Aktive Pause: %1$s bis %2$s · %3$s</string>
+    <string name="pause_overlap">Es gibt bereits einen Zeitraum dieser Art.</string>
+    <string name="pause_invalid">Ungültige Eingabe.</string>
+    <string name="reduced_title">Reduzierter Modus</string>
+    <string name="reduced_factor">Volumen: %1$d %%</string>
+    <string name="reduced_days">Dauer</string>
+    <string name="reduced_open_ended">unbefristet</string>
+    <string name="reduced_7_days">7 Tage</string>
+    <string name="reduced_14_days">14 Tage</string>
+    <string name="reduced_start">Reduzierten Modus starten</string>
+    <string name="reduced_active">Aktiv: %1$d %% Volumen · %2$s</string>
+    <string name="action_end_reduced">Reduzierten Modus beenden</string>
+    <string name="pause_history">Verlauf der Pausen</string>
+    <string name="pause_row">%1$s · %2$s – %3$s · %4$s</string>
+    <string name="pause_kind_pause">Pause</string>
+    <string name="pause_kind_reduced">Reduziert</string>
+    <string name="pause_open_end">offen</string>
+    <string name="adjustments_title">Tagesanpassungen</string>
+    <string name="adjustment_row">%1$s · %2$s → %3$s · %4$s</string>
+    <string name="adjustment_cause_auto_activity">Fremdeinheit</string>
+    <string name="adjustment_cause_auto_appointment_cancel">Termin fällt aus</string>
+    <string name="adjustment_cause_manual">manuell</string>
+    <string name="adjustment_cause_swap">Tausch</string>
+    <string name="adjustment_cause_pause">Pause</string>
+    <string name="adjustment_state_active">aktiv</string>
+    <string name="adjustment_state_suggested">Vorschlag</string>
+    <string name="adjustment_state_undone">rückgängig</string>
+    <string name="adjustment_state_superseded">zurückgenommen</string>
+    <string name="adjustments_empty">Keine Anpassungen in den letzten 30 Tagen.</string>
+    <string name="pause_counters_hint">Deload-Rhythmus und Grundlagenwochen: %1$s (Einstellung „Pause: Zähler")</string>
+
+    <!-- Warnungen (/PF5670/, Anhang C) -->
+    <string name="warnings_title">Hinweise zur Planung</string>
+    <string name="warn_consecutive_heavy">%1$s und %2$s sind beide schwer. Die Wellen brauchen leichte Tage dazwischen.</string>
+    <string name="warn_shock_limit">%1$d Schock-Einheiten diese Woche – empfohlen sind höchstens %2$d.</string>
+    <string name="warn_no_rest_day">Diese Woche hat keinen Ruhetag.</string>
+    <string name="warn_heavy_on_appointment">%1$s: schwerer Tag bzw. Schockmethode an einem Tag mit festem Termin.</string>
+    <string name="warn_zero_rir">Reserve 0 heißt Muskelversagen – die Methode lebt davon, vorher aufzuhören.</string>
+    <string name="action_understood">Verstanden</string>
+    <string name="action_dont_show">Nicht mehr zeigen</string>
+
+    <!-- Verlauf (/PF6300/) -->
+    <string name="history_calendar">Kalender</string>
+    <string name="history_list">Liste</string>
+    <string name="history_month">%1$s</string>
+    <string name="history_charts">Diagramme</string>
+    <string name="history_activity_stats">Statistik Fremdeinheiten</string>
+    <string name="history_day_row">%1$s · %2$s</string>
+    <string name="history_completion">%1$d %% erledigt</string>
+    <string name="history_no_value">–</string>
+    <string name="history_activities">%1$d Fremdeinheit(en)</string>
+    <string name="history_empty">Keine Einträge in diesem Zeitraum.</string>
+    <string name="history_legend">Farbe = Tagestyp · Zahl = Erledigungsgrad · Punkt = Fremdeinheit</string>
+    <string name="history_more">Ältere laden</string>
+    <string name="title_day_detail">Tagesdetail</string>
+    <string name="day_planned_effective">Geplant: %1$s · Effektiv: %2$s</string>
+    <string name="day_gtg_sets">Verteilte Sätze</string>
+    <string name="day_gtg_row">%1$s %2$s Uhr · %3$d Wdh.</string>
+    <string name="day_sessions">Einheiten</string>
+    <string name="day_shock_row">Schock %1$s: %2$d Sätze (%3$s)</string>
+    <string name="day_ladder_row">Leitern: %1$d Wdh. (%2$s)</string>
+    <string name="day_density_row">Dichteblock %1$s: %2$d gültige Sätze (%3$s)</string>
+    <string name="day_bss_row">Split Squats: %1$d Sätze (%2$s)</string>
+    <string name="day_max_row">Max-Test %1$s: %2$d saubere Wdh.</string>
+    <string name="day_adjustments">Anpassungen</string>
+    <string name="day_add_activity">Fremdeinheit nachtragen</string>
+    <string name="day_nothing">Keine Protokolle.</string>
+    <string name="session_status_running">läuft</string>
+    <string name="session_status_completed">abgeschlossen</string>
+    <string name="session_status_aborted">abgebrochen</string>
+
+    <!-- Diagramme (/PF5880/) -->
+    <string name="title_charts">Fortschritt</string>
+    <string name="chart_range_4w">4 Wochen</string>
+    <string name="chart_range_3m">3 Monate</string>
+    <string name="chart_range_1y">1 Jahr</string>
+    <string name="chart_range_all">alles</string>
+    <string name="chart_max">Max (saubere Wdh.) – Markierung = Stufenwechsel</string>
+    <string name="chart_set_size">Satzgröße</string>
+    <string name="chart_gtg">Verteilte Sätze je Tag</string>
+    <string name="chart_ladder_push">Leiter-Wdh. Drücken je Einheit</string>
+    <string name="chart_ladder_pull">Leiter-Wdh. Ziehen je Einheit</string>
+    <string name="chart_density">Gültige Dichteblock-Sätze je Block</string>
+    <string name="chart_shock">Schock-Sätze je Einheit</string>
+    <string name="chart_empty">Noch keine Daten.</string>
+    <string name="chart_a11y">%1$s: %2$d Werte, zuletzt %3$s am %4$s</string>
+    <string name="chart_point">%1$s: %2$s</string>
+    <string name="stats_per_month">Je Monat</string>
+    <string name="stats_per_week">Je Woche</string>
+    <string name="stats_row">%1$s · %2$s: %3$d × · %4$d Min</string>
+    <string name="stats_row_distance">%1$s · %2$s: %3$d × · %4$d Min · %5$s km</string>
+    <string name="density_progress">%1$s: von %2$d auf %3$d Sätze in denselben %4$d Minuten.</string>
+
+    <!-- Auswertung (/PF6290/, /PF5870/) -->
+    <string name="review_week_title">Wochenauswertung KW %1$d</string>
+    <string name="review_interim_title">Zwischenauswertung bis gestern</string>
+    <string name="review_days">Tage</string>
+    <string name="review_day_row">%1$s: %2$s · %3$s</string>
+    <string name="review_completed_days">%1$d von %2$d Tagen erledigt</string>
+    <string name="review_totals">Summen</string>
+    <string name="review_gtg">Verteilte Sätze %1$s: %2$d</string>
+    <string name="review_ladder">Leiter-Wdh. %1$s: %2$d (Vorwoche %3$d)</string>
+    <string name="review_density">Dichteblock %1$s: %2$d Sätze (Vorwoche %3$d)</string>
+    <string name="review_shock">Schock-Einheiten: %1$d · Sätze: %2$d</string>
+    <string name="review_bss">Split-Squat-Sätze: %1$d</string>
+    <string name="review_max_tests">Max-Tests: %1$s</string>
+    <string name="review_activities">Fremdeinheiten: %1$d · %2$d Min (Vorwoche %3$d · %4$d Min)</string>
+    <string name="review_areas">Belastete Bereiche: %1$s</string>
+    <string name="review_no_activities">Keine Fremdeinheiten.</string>
+    <string name="review_joints">Wie fühlen sich Ellbogen, Brust und Schultern an? (1 = frisch, 5 = dauermüde)</string>
+    <string name="joint_elbows">Ellbogen</string>
+    <string name="joint_chest">Brust</string>
+    <string name="joint_shoulders">Schultern</string>
+    <string name="joints_save">Einschätzung speichern</string>
+    <string name="joints_saved">Gespeichert</string>
+    <string name="joints_last">Zuletzt: Ellbogen %1$s · Brust %2$s · Schultern %3$s</string>
+    <string name="joints_high">Ein Wert liegt bei %1$d oder höher. Was hilft?</string>
+    <string name="joints_reduce">Volumen senken (7 Tage)</string>
+    <string name="joints_stage_back">Stufe zurück</string>
+    <string name="review_note">Notiz zur Woche</string>
+    <string name="review_next_week">Für die nächste Woche</string>
+    <string name="review_next_deload">Nächste Woche ist Deload-Woche.</string>
+    <string name="review_open_max">Offene Max-Tests: %1$s</string>
+    <string name="review_complete">Auswertung abschließen</string>
+    <string name="review_completed">Abgeschlossen</string>
+    <string name="review_paused_week">Die ganze Woche war pausiert – keine Auswertung.</string>
+    <string name="title_day_summary">Tageszusammenfassung</string>
+    <string name="summary_completion">Erledigt: %1$s</string>
+    <string name="summary_blocks">Blöcke</string>
+    <string name="action_day_summary">Tageszusammenfassung</string>
+    <string name="action_open_review">Wochenauswertung öffnen</string>
+    <string name="action_open_interim">Zwischenauswertung öffnen</string>
+    <string name="week_activity_load">Fremdbelastung der Woche</string>
+    <string name="week_completion">%1$d %%</string>
+    <string name="week_warning_mark">Hinweis</string>
+
+    <!-- Daten (/PF6360/) -->
+    <string name="data_export">Export</string>
+    <string name="data_export_json">Als JSON exportieren (vollständig, Backup)</string>
+    <string name="data_export_csv">Als CSV exportieren (Protokolle)</string>
+    <string name="data_export_scope">Umfang: %1$s</string>
+    <string name="data_exported">Export gespeichert</string>
+    <string name="data_export_failed">Export fehlgeschlagen</string>
+    <string name="data_last_export">Letzte Sicherung: %1$s</string>
+    <string name="data_last_export_never">Noch keine Sicherung.</string>
+    <string name="data_import">Import / Wiederherstellen</string>
+    <string name="data_import_pick">Datei auswählen (JSON oder CSV)</string>
+    <string name="data_import_preview_title">Import bestätigen</string>
+    <string name="data_import_full">Vollständige Wiederherstellung: Alle vorhandenen Daten und Einstellungen werden ersetzt. Vorher wird automatisch eine Sicherung angelegt.</string>
+    <string name="data_import_merge">Zusammenführen: Neue Einträge werden ergänzt, vorhandene bleiben unverändert.</string>
+    <string name="data_import_counts">Inhalt: %1$s</string>
+    <string name="data_import_range">Zeitraum: %1$s – %2$s</string>
+    <string name="data_import_confirm">Importieren</string>
+    <string name="data_import_report">Eingefügt: %1$d · übersprungen: %2$d · verworfen: %3$d</string>
+    <string name="data_import_error_format">Keine Export-Datei dieser App.</string>
+    <string name="data_import_error_version">Mit neuerer App-Version erstellt – bitte App aktualisieren.</string>
+    <string name="data_import_error_size">Datei ist zu groß (maximal 50 MB).</string>
+    <string name="data_import_error_row">Ungültige Daten: %1$s</string>
+    <string name="data_import_error_timer">Import erst nach Ende des laufenden Timers möglich.</string>
+    <string name="data_import_error_other">Import fehlgeschlagen – der Bestand ist unverändert.</string>
+    <string name="data_delete_all">Alle Daten löschen</string>
+    <string name="data_delete_q1">Wirklich alle Daten löschen? Trainingsprotokolle, Fremdeinheiten und Einstellungen gehen verloren.</string>
+    <string name="data_delete_q2">Zur Bestätigung LÖSCHEN eingeben.</string>
+    <string name="data_delete_word">LÖSCHEN</string>
+    <string name="data_delete_field">Bestätigung</string>
+    <string name="data_deleted">Alle Daten gelöscht – Ersteinrichtung folgt.</string>
+    <string name="data_backup_hint">Die Daten liegen nur auf diesem Gerät. Ein Backup ist ein vollständiger JSON-Export an einen Ort deiner Wahl.</string>
+    <string name="action_continue_q">Weiter</string>
+
+    <!-- Hilfe (/PF6330/) -->
+    <string name="help_rule_title">Grundregel</string>
+    <string name="help_rule">Qualität vor Quantität – nie bis zum Muskelversagen. Jeder Satz endet mit dem Gefühl, dass noch mehr gegangen wäre.</string>
+    <string name="help_gtg_title">Grease the Groove (verteilte Sätze)</string>
+    <string name="help_gtg">Viele kleine, saubere Sätze über den Tag verteilt – etwa die Hälfte deines Maximums, mit mindestens 15 Minuten Abstand. Das Nervensystem lernt die Bewegung, ohne dass du ermüdest.</string>
+    <string name="help_ladder_title">Leitern</string>
+    <string name="help_ladder">Am schweren Tag: 1 Wiederholung, kurze Pause, 2 Wiederholungen, … bis zur obersten Sprosse, dann von vorn. Drücken und Ziehen wechseln sich ab. Die Pausen wachsen mit der Sprosse.</string>
+    <string name="help_density_title">Dichteblock</string>
+    <string name="help_density">Am mittleren Tag: in einer festen Zeit (z. B. 15 Minuten) so viele saubere Sätze fester Größe wie möglich. Pausen frei. Fortschritt = mehr Sätze in derselben Zeit.</string>
+    <string name="help_waves_title">Wellen</string>
+    <string name="help_waves">Schwer, mittel, leicht und Ruhe wechseln sich ab. Nicht jeden Tag wie einen schweren Tag behandeln – die Wellen sind Absicht.</string>
+    <string name="help_shock_title">Schockmethode</string>
+    <string name="help_shock">Wenige explosive Wiederholungen (Jumpsquats, explosive Liegestütze, später Niedersprünge) mit voller Pause, höchstens zweimal pro Woche, immer am Anfang der Einheit. Kein Konditionstraining.</string>
+    <string name="help_deload_title">Deload</string>
+    <string name="help_deload">Jede vierte Woche wird das Volumen halbiert (einstellbar). Danach folgen neue Max-Tests, aus denen die Satzgrößen neu berechnet werden.</string>
+    <string name="help_activities_title">Fremdeinheiten, Pause und Anpassungen</string>
+    <string name="help_activities">„Heute Radfahren/Schwimmen" senkt den Tagestyp automatisch um eine Stufe (Rückgängig möglich). Fällt ein fester Termin wie Boxen aus, wird der Tag angehoben. Entfallende Blöcke werden nicht nachgeholt. Eine Grenze für die Gesamtbelastung gibt es nicht – bei Krankheit oder Müdigkeit pausieren oder reduzieren.</string>
+    <string name="help_glossary_title">Glossar</string>
+    <string name="help_glossary">Max-Test: saubere Wiederholungen bis zur ersten unsauberen. · Satzgröße: Prozentsatz des Max. · Reserve (RIR): Wiederholungen, die noch gegangen wären. · Sprosse: eine Stufe der Leiter. · Programmwoche: Woche seit Programmstart. · Grundlagenwochen: vergangene Wochen mit Training (Voraussetzung für Niedersprünge). · Fremdeinheit: Sport außerhalb dieses Plans.</string>
+    <string name="help_technique_title">Technikhinweise</string>
+    <string name="help_technique">Liegestütze: Körper in gerader Linie, Brust fast bis zum Boden, oben Arme durchstrecken. Rudern unter dem Tisch: Tisch vorher auf Stabilität prüfen, Körper gerade, Brust Richtung Tischkante. Klimmzüge: Brust Richtung Stange. Split Squats: hinterer Fuß erhöht, hinteres Knie fast am Boden. Jumpsquats: weich landen, Knie über den Zehenspitzen. Details je Stufe unter „Übungen".</string>
+    <string name="help_disclaimer_title">Hinweis</string>
+    <string name="help_disclaimer">Diese App ist kein Medizinprodukt und ersetzt keine ärztliche oder physiotherapeutische Beratung. Trainiere nie bis zum Muskelversagen und brich bei Schmerzen ab.</string>
+    <string name="help_data_title">Daten</string>
+    <string name="help_data">Alle Daten bleiben auf dem Gerät (keine Internetverbindung). Sichere sie regelmäßig über Einstellungen → Daten als JSON-Datei.</string>
+</resources>

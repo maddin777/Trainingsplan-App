@@ -1,0 +1,52 @@
+{
+  "_doku": "Projektweite Harness-Einstellungen. checks = Standard-Checks, wenn der Vertrag keine nennt (Befehle laufen im Projektordner; Windows: cmd, Linux: sh). geschuetzt = Globs, die nie per Edit/Write geaendert werden. befehle = Regex-Listen fuer Shell-Befehle. gleicher_fehler_max/gate_versuche_max = Ausgaenge des Stop-Gates.",
+  "checks": [
+    "powershell -NoProfile -ExecutionPolicy Bypass -File check.ps1"
+  ],
+  "check_timeout_sek": 600,
+  "geschuetzt": [
+    ".env",
+    ".env.*",
+    "**/*.pem",
+    "**/*.key",
+    ".git/**",
+    "local.properties",
+    "keystore.properties",
+    "**/*.jks",
+    "**/*.keystore",
+    "*_backup.md",
+    "**/build/**"
+  ],
+  "befehle": {
+    "verboten": [
+      "\\bgit\\s+push\\b.*\\s(--force|-f)\\b",
+      "\\bgit\\s+push\\b.*--force-with-lease",
+      "\\brm\\s+-[a-z]*r[a-z]*\\s+(/|~|/\\*)(\\s|$)",
+      "\\bmkfs(\\.|\\s)",
+      "\\bDROP\\s+DATABASE\\b"
+    ],
+    "irreversibel": [
+      "\\bgit\\s+push\\b",
+      "\\bgit\\s+reset\\s+--hard\\b",
+      "\\bgit\\s+clean\\s+-[a-z]*f",
+      "\\bgit\\s+branch\\s+-D\\b",
+      "\\brm\\s+-[a-z]*r[a-z]*f|\\brm\\s+-[a-z]*f[a-z]*r",
+      "\\bRemove-Item\\b.*-Recurse",
+      "\\bDROP\\s+(TABLE|SCHEMA)\\b",
+      "\\bTRUNCATE\\s+TABLE\\b",
+      "\\bDELETE\\s+FROM\\b(?!.*\\bWHERE\\b)",
+      "\\b(deploy|migrate)\\b",
+      "\\bnpm\\s+publish\\b",
+      "\\btwine\\s+upload\\b",
+      "\\bdocker\\s+(push|system\\s+prune)\\b",
+      "\\bterraform\\s+(apply|destroy)\\b",
+      "\\bkubectl\\s+(apply|delete)\\b",
+      "\\bsystemctl\\s+(restart|stop|disable)\\b",
+      "\\bcrontab\\s+(-r|-)",
+      "\\bcurl\\b.*\\s-X\\s*(POST|PUT|DELETE|PATCH)\\b"
+    ]
+  },
+  "gleicher_fehler_max": 2,
+  "gate_versuche_max": 5,
+  "trace": true
+}

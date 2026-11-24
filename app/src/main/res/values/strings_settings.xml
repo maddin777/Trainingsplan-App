@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- /PF6320/ /PF7001/ Bezeichnungen aller Einstellungen (Schlüssel: setting_ + key klein, Punkt → _),
+     Gruppen (group_ + SettingGroup) und Auswahlwerte (opt_ + Enum-Klasse + _ + Wert). -->
+<resources>
+    <!-- Gruppen G01–G14 -->
+    <string name="group_week_plan">Wochenplan</string>
+    <string name="group_appointments">Fremdtermine</string>
+    <string name="group_set_size">Satzgrößen und Max-Test</string>
+    <string name="group_gtg">Verteilte Sätze (Grease the Groove)</string>
+    <string name="group_ladder">Leitern</string>
+    <string name="group_density">Dichteblock</string>
+    <string name="group_shock">Schockmethode</string>
+    <string name="group_progression">Progressionen</string>
+    <string name="group_deload">Deload</string>
+    <string name="group_assessment_warnings">Selbsteinschätzung und Warnungen</string>
+    <string name="group_display">Anzeige und Theme</string>
+    <string name="group_data">Daten, Export, Backup</string>
+    <string name="group_reminders">Benachrichtigungen und Ruhezeiten</string>
+    <string name="group_activities">Flexible Fremdeinheiten und Pause</string>
+
+    <!-- G01 -->
+    <string name="setting_plan_firstdayofweek">Erster Tag der Woche</string>
+    <string name="setting_plan_changeappliesfrom">Änderungen am Wochenplan gelten ab</string>
+    <!-- G02 -->
+    <string name="setting_appointments_shoulderhint">Hinweis „Schultern/Arme schonen“ an Termin-Tagen</string>
+    <string name="setting_appointments_cancelraise_mode">Anhebung bei Absage eines Termins</string>
+    <string name="setting_appointments_cancelraise_steps">Anhebung in Stufen</string>
+    <string name="setting_appointments_cancelraise_maxtype">Obergrenze der Anhebung</string>
+    <!-- G03 -->
+    <string name="setting_setsize_percent">Satzgröße in Prozent des Max</string>
+    <string name="setting_setsize_rounding">Rundung der Satzgröße</string>
+    <string name="setting_setsize_min">Mindest-Satzgröße</string>
+    <string name="setting_maxtest_afterdeload">Max-Test nach Deload-Woche</string>
+    <string name="setting_maxtest_onstagechange">Max-Test bei Stufenwechsel</string>
+    <string name="setting_maxtest_reminderdays">Erinnerungsfrist offener Max-Test</string>
+    <!-- G04 -->
+    <string name="setting_gtg_targetsets">Sätze pro Übung und Tag</string>
+    <string name="setting_gtg_minsetsfulfilled">Mindestanzahl für „Tag erfüllt“</string>
+    <string name="setting_gtg_mingapmin">Mindestabstand zwischen Sätzen</string>
+    <string name="setting_gtg_daytypes">Verteilte Sätze an Tagestypen</string>
+    <string name="setting_gtg_techcheck_mode">Technik-Check abfragen</string>
+    <string name="setting_gtg_techcheck_n">Technik-Check nach jedem n-ten Satz</string>
+    <string name="setting_gtg_techcheck_reduceby">Senkungsvorschlag Satzgröße</string>
+    <string name="setting_gtg_askreps">Wiederholungen beim Abhaken abfragen</string>
+    <!-- G05 -->
+    <string name="setting_ladder_push_toprung">Oberste Sprosse Drücken</string>
+    <string name="setting_ladder_pull_variant">Ziehen-Variante</string>
+    <string name="setting_ladder_pull_toprung">Oberste Sprosse Ziehen</string>
+    <string name="setting_ladder_count">Anzahl Leitern</string>
+    <string name="setting_ladder_order">Reihenfolge Drücken/Ziehen</string>
+    <string name="setting_ladder_rest_basesec">Pause Grundwert</string>
+    <string name="setting_ladder_rest_incsec">Pause Zuwachs je Sprosse</string>
+    <string name="setting_ladder_rest_topsec">Pause nach oberster Sprosse</string>
+    <string name="setting_ladder_rest_autostart">Pausentimer automatisch starten</string>
+    <string name="setting_ladder_reduction_applytorest">Reduktion für restliche Leitern übernehmen</string>
+    <!-- G06 -->
+    <string name="setting_density_durationmin">Dauer Dichteblock</string>
+    <string name="setting_density_setsize_bss">Satzgröße Dichteblock Split Squats (je Bein)</string>
+    <string name="setting_density_setsize_push">Satzgröße Dichteblock Liegestütze</string>
+    <string name="setting_density_setsize_pull">Satzgröße Dichteblock Rudern/Klimmzüge</string>
+    <string name="setting_density_setsize_squat">Satzgröße Dichteblock Kniebeugen</string>
+    <string name="setting_density_alternateweekly">Wöchentlicher Wechsel am Sonntag</string>
+    <string name="setting_density_tempo_enabled">Tempo-Variante 3-2</string>
+    <string name="setting_density_tempo_downsec">Tempo: Sekunden runter</string>
+    <string name="setting_density_tempo_pausesec">Tempo: Sekunden Pause unten</string>
+    <string name="setting_density_preendsignal">Signal vor Ende</string>
+    <string name="setting_density_showprevweek">Vorwochenvergleich anzeigen</string>
+    <!-- G07 -->
+    <string name="setting_shock_maxperweek">Maximale Schock-Einheiten pro Woche</string>
+    <string name="setting_shock_sets">Schock-Sätze</string>
+    <string name="setting_shock_reps">Schock-Wiederholungen je Satz</string>
+    <string name="setting_shock_restsec">Pause zwischen Schock-Sätzen</string>
+    <string name="setting_shock_depthjump_unlockweeks">Wochen bis Niedersprung</string>
+    <string name="setting_shock_depthjump_heightcm">Niedersprung Stufenhöhe</string>
+    <string name="setting_shock_explosivepushup_easing">Erleichterung explosive Liegestütze</string>
+    <!-- G08 -->
+    <string name="setting_progression_upthreshold">Schwelle „Stufe hoch“ (Max)</string>
+    <string name="setting_progression_downthreshold">Schwelle „Stufe runter“ (Max)</string>
+    <!-- G09 -->
+    <string name="setting_deload_everyweeks">Deload alle N Wochen</string>
+    <string name="setting_deload_factorpct">Volumenfaktor Deload</string>
+    <string name="setting_deload_reduce">Im Deload reduzierte Größen</string>
+    <!-- G10 -->
+    <string name="setting_warn_consecutiveheavy">Warnung zwei schwere Tage hintereinander</string>
+    <string name="setting_warn_shocklimit">Warnung zu viele Schock-Einheiten</string>
+    <string name="setting_warn_norestday">Warnung kein Ruhetag</string>
+    <string name="setting_warn_heavyonappointment">Warnung schwerer Tag/Schock an Termin-Tag</string>
+    <string name="setting_warn_zerorir">Warnung bei 0 Wdh. in Reserve</string>
+    <string name="setting_rir_ask">Reserve-Abfrage nach Einheiten</string>
+    <string name="setting_joints_threshold">Schwelle Gelenk-Skala für Hinweis</string>
+    <string name="setting_joints_when">Gelenk-Abfrage-Zeitpunkt</string>
+    <string name="setting_review_dayofweek">Wochenauswertung: Tag</string>
+    <string name="setting_review_time">Wochenauswertung: Uhrzeit</string>
+    <!-- G11 -->
+    <string name="setting_ui_theme">Design</string>
+    <string name="setting_ui_largebuttons">Große Tasten</string>
+    <string name="setting_ui_handedness">Händigkeit</string>
+    <string name="setting_ui_daycolors">Farben der Tagestypen</string>
+    <string name="setting_ui_showrecoveryhints">Hinweistexte Erholung anzeigen</string>
+    <!-- G12 -->
+    <string name="setting_export_defaultformat">Exportformat</string>
+    <string name="setting_export_scope">Exportumfang</string>
+    <string name="setting_backup_reminder">Backup-Erinnerung</string>
+    <!-- G13 -->
+    <string name="setting_reminders_enabled">Satz-Erinnerungen aktiv</string>
+    <string name="setting_reminders_windowmode">Zeitfenster-Modus</string>
+    <string name="setting_reminders_strategy">Verteilungsstrategie</string>
+    <string name="setting_signal_sound">Ton</string>
+    <string name="setting_signal_sounduri">Signalton</string>
+    <string name="setting_signal_vibration">Vibration</string>
+    <string name="setting_signal_volume">Lautstärke Timer-Signal</string>
+    <string name="setting_morninghint_enabled">Morgen-Hinweis</string>
+    <string name="setting_morninghint_time">Morgen-Hinweis Uhrzeit</string>
+    <string name="setting_reminders_deloadmode">Erinnerungen in Deload-Woche</string>
+    <string name="setting_ui_keepscreenon">Bildschirm während Timer anlassen</string>
+    <string name="setting_signal_restend">Pausentimer-Ende-Signal</string>
+    <string name="setting_reminders_snoozemin">Schlummerdauer „Später“</string>
+    <!-- G14 -->
+    <string name="setting_activities_enabled">Flexible Fremdeinheiten aktiv</string>
+    <string name="setting_activities_intensityscale">Skala für Intensität</string>
+    <string name="setting_activities_followup_enabled">Nachfrage „Hat stattgefunden?“</string>
+    <string name="setting_activities_followup_delaymin">Nachfrage nach Ende</string>
+    <string name="setting_activities_loadconflicthint">Hinweis bei Belastungskonflikt</string>
+    <string name="setting_activities_todaylowering">Verhalten bei „Heute: Fremdeinheit“</string>
+    <string name="setting_warn_hardactivitycountsasheavy">Harte Fremdeinheit zählt als schwerer Tag</string>
+    <string name="setting_activities_preventsrestdayfrom">Fremdeinheit verhindert Ruhetag ab</string>
+    <string name="setting_activities_loweringfloor">Untergrenze automatische Absenkung</string>
+    <string name="setting_activities_lowerforplanned">Absenkung auch für geplante Einheiten</string>
+    <string name="setting_activities_recoveryhint">Erholungshinweis bei harter Einheit</string>
+    <string name="setting_activities_countindeload">Fremdeinheiten in Deload-Woche zählen</string>
+    <string name="setting_pause_countersmode">Pause: Deload-Zähler und Niedersprung-Wochen</string>
+    <string name="setting_activities_stopwatch_keepscreenon">Stoppuhr: Bildschirm anlassen</string>
+    <string name="setting_pause_reentrysuggestion">Wiedereinstieg-Vorschlag nach Pause</string>
+    <string name="setting_activities_distance">Strecke erfassen</string>
+    <string name="setting_pause_reentry_tiers">Staffelung Wiedereinstieg</string>
+    <string name="setting_pause_reentry_durationdays">Dauer reduzierter Modus nach Pause</string>
+    <string name="setting_pause_reduceddefaultpct">Reduzierter Modus: Standardfaktor</string>
+    <string name="setting_pause_warningsduringpause">Warnungen während Pause</string>
+
+    <!-- Auswahlwerte -->
+    <string name="opt_firstdayofweek_monday">Montag</string>
+    <string name="opt_firstdayofweek_sunday">Sonntag</string>
+    <string name="opt_firstdayofweek_saturday">Samstag</string>
+    <string name="opt_changeappliesfrom_immediately">sofort</string>
+    <string name="opt_changeappliesfrom_next_week">ab nächster Woche</string>
+    <string name="opt_automode_auto">automatisch</string>
+    <string name="opt_automode_suggest">nur Vorschlag</string>
+    <string name="opt_automode_off">nichts</string>
+    <string name="opt_daytype_rest">Ruhe</string>
+    <string name="opt_daytype_light">leicht</string>
+    <string name="opt_daytype_medium">mittel</string>
+    <string name="opt_daytype_heavy">schwer</string>
+    <string name="opt_rounding_floor">abrunden</string>
+    <string name="opt_rounding_half_up">kaufmännisch</string>
+    <string name="opt_rounding_ceil">aufrunden</string>
+    <string name="opt_techcheckmode_off">aus</string>
+    <string name="opt_techcheckmode_every">nach jedem Satz</string>
+    <string name="opt_techcheckmode_every_nth">nach jedem n-ten Satz</string>
+    <string name="opt_askreps_never">nie</string>
+    <string name="opt_askreps_always">immer</string>
+    <string name="opt_pullvariant_pullup">Klimmzüge</string>
+    <string name="opt_pullvariant_row">Rudern</string>
+    <string name="opt_ladderorder_alternate">abwechselnd</string>
+    <string name="opt_ladderorder_push_then_pull">erst Drücken, dann Ziehen</string>
+    <string name="opt_reductionapply_always">immer</string>
+    <string name="opt_reductionapply_never">nie</string>
+    <string name="opt_reductionapply_ask">fragen</string>
+    <string name="opt_preendsignal_off">aus</string>
+    <string name="opt_preendsignal_s30">30 s vorher</string>
+    <string name="opt_preendsignal_m1">1 Min vorher</string>
+    <string name="opt_preendsignal_m2">2 Min vorher</string>
+    <string name="opt_pushupeasing_none">keine</string>
+    <string name="opt_pushupeasing_sofa">Hände auf Sofa</string>
+    <string name="opt_pushupeasing_bench">Hände auf Bank</string>
+    <string name="opt_deloadquantity_gtg_sets">Satzanzahl verteilt</string>
+    <string name="opt_deloadquantity_ladder_count">Anzahl Leitern</string>
+    <string name="opt_deloadquantity_density_duration">Dichteblock-Dauer</string>
+    <string name="opt_deloadquantity_shock_sets">Schock-Sätze</string>
+    <string name="opt_jointpromptwhen_rest_day">Ruhetag</string>
+    <string name="opt_jointpromptwhen_daily">täglich</string>
+    <string name="opt_jointpromptwhen_weekly_review">Wochenauswertung</string>
+    <string name="opt_reviewday_monday">Montag</string>
+    <string name="opt_reviewday_tuesday">Dienstag</string>
+    <string name="opt_reviewday_wednesday">Mittwoch</string>
+    <string name="opt_reviewday_thursday">Donnerstag</string>
+    <string name="opt_reviewday_friday">Freitag</string>
+    <string name="opt_reviewday_saturday">Samstag</string>
+    <string name="opt_reviewday_sunday">Sonntag</string>
+    <string name="opt_thememode_system">System folgen</string>
+    <string name="opt_thememode_light">hell</string>
+    <string name="opt_thememode_dark">dunkel</string>
+    <string name="opt_handedness_left">links</string>
+    <string name="opt_handedness_right">rechts</string>
+    <string name="opt_daycolorpalette_standard">Standard (rot/orange/grün/grau-blau)</string>
+    <string name="opt_daycolorpalette_colorblind">farbenblind-freundlich</string>
+    <string name="opt_daycolorpalette_high_contrast">kontrastreich</string>
+    <string name="opt_exportformat_json">JSON</string>
+    <string name="opt_exportformat_csv">CSV</string>
+    <string name="opt_exportscope_full">alles</string>
+    <string name="opt_exportscope_range">Zeitraum</string>
+    <string name="opt_exportscope_logs_only">nur Protokolle</string>
+    <string name="opt_backupreminder_off">aus</string>
+    <string name="opt_backupreminder_weekly">wöchentlich</string>
+    <string name="opt_backupreminder_monthly">monatlich</string>
+    <string name="opt_windowmode_same">gleich für alle Tage</string>
+    <string name="opt_windowmode_weekday_weekend">Werktag/Wochenende</string>
+    <string name="opt_windowmode_per_day">je Wochentag</string>
+    <string name="opt_reminderstrategy_even">gleichmäßig</string>
+    <string name="opt_reminderstrategy_fixed_times">feste Uhrzeiten</string>
+    <string name="opt_reminderstrategy_morning_only">nur Hinweis morgens</string>
+    <string name="opt_vibrationmode_off">aus</string>
+    <string name="opt_vibrationmode_on">ein</string>
+    <string name="opt_vibrationmode_short_long">Muster kurz-lang</string>
+    <string name="opt_deloadremindermode_normal">normal</string>
+    <string name="opt_deloadremindermode_reduced">reduziert</string>
+    <string name="opt_deloadremindermode_off">aus</string>
+    <string name="opt_restendsignal_sound">Ton</string>
+    <string name="opt_restendsignal_vibration">Vibration</string>
+    <string name="opt_restendsignal_both">Ton und Vibration</string>
+    <string name="opt_restendsignal_none">nichts</string>
+    <string name="opt_intensityscale_lmh">leicht/mittel/hart</string>
+    <string name="opt_intensityscale_effort_1_10">Anstrengung 1–10</string>
+    <string name="opt_preventsrestdayfrom_never">nie</string>
+    <string name="opt_preventsrestdayfrom_medium">ab mittel</string>
+    <string name="opt_preventsrestdayfrom_hard">ab hart</string>
+    <string name="opt_loweringfloor_light">leicht</string>
+    <string name="opt_loweringfloor_rest">Ruhe</string>
+    <string name="opt_countersmode_pause">pausieren</string>
+    <string name="opt_countersmode_continue">weiterzählen</string>
+    <string name="opt_distanceunit_off">aus</string>
+    <string name="opt_distanceunit_km">Kilometer</string>
+    <string name="opt_distanceunit_m">Meter</string>
+
+    <!-- Einheiten -->
+    <string name="unit_min">%1$d Min</string>
+    <string name="unit_s">%1$d s</string>
+    <string name="unit_pct">%1$d %%</string>
+    <string name="unit_cm">%1$d cm</string>
+    <string name="unit_d">%1$d Tage</string>
+    <string name="unit_none">%1$d</string>
+</resources>

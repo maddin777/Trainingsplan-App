@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eingebaute Inhalte (Seed, Präfix "res:" in der DB, /PF4140/). Technikhinweise /LF402/–/LF406/, /LF388/. -->
+<resources>
+    <!-- Übungen -->
+    <string name="exercise_push">Liegestütze</string>
+    <string name="exercise_pull">Rudern/Klimmzüge</string>
+    <string name="exercise_squat">Kniebeugen</string>
+    <string name="exercise_bss">Bulgarian Split Squats</string>
+    <string name="exercise_jump_squat">Jumpsquats</string>
+    <string name="exercise_explosive_pushup">Explosive Liegestütze</string>
+    <string name="exercise_depth_jump">Niedersprung</string>
+
+    <!-- Drücken -->
+    <string name="stage_push_wall_name">Wand</string>
+    <string name="stage_push_wall_desc">Liegestütze stehend gegen die Wand – der leichteste Einstieg.</string>
+    <string name="stage_push_wall_tech">Körper in gerader Linie, Brust bis kurz vor die Wand, oben Arme durchstrecken. Je weiter die Füße weg sind, desto schwerer.</string>
+    <string name="stage_push_table_name">Tisch</string>
+    <string name="stage_push_table_desc">Hände auf einer stabilen Tischkante.</string>
+    <string name="stage_push_table_tech">Je aufrechter, desto leichter. Verringere die Höhe mit den Wochen. Körper gerade, Brust zur Tischkante.</string>
+    <string name="stage_push_floor_name">Boden</string>
+    <string name="stage_push_floor_desc">Klassische Liegestütze am Boden.</string>
+    <string name="stage_push_floor_tech">Körper in gerader Linie, Brust fast bis zum Boden, oben Arme durchstrecken. Hüfte nicht durchhängen lassen.</string>
+    <string name="stage_push_feet_elevated_name">Füße erhöht</string>
+    <string name="stage_push_feet_elevated_desc">Füße auf Stuhl oder Sofa, Hände am Boden.</string>
+    <string name="stage_push_feet_elevated_tech">Rumpf fest anspannen, Kopf in Verlängerung der Wirbelsäule, volle Bewegungsweite.</string>
+    <string name="stage_push_pause_name">2-Sek.-Pause unten</string>
+    <string name="stage_push_pause_desc">Unten zwei Sekunden halten, dann hochdrücken.</string>
+    <string name="stage_push_pause_tech">In der Pause Spannung halten, Brust knapp über dem Boden, nicht ablegen.</string>
+    <string name="stage_push_close_name">Enge Liegestütze</string>
+    <string name="stage_push_close_desc">Hände eng unter der Brust.</string>
+    <string name="stage_push_close_tech">Ellbogen nah am Körper führen, Schultern nicht hochziehen.</string>
+    <string name="stage_push_staggered_name">Versetzte Hände</string>
+    <string name="stage_push_staggered_desc">Eine Hand weiter vorn als die andere, Seiten abwechseln.</string>
+    <string name="stage_push_staggered_tech">Becken gerade halten, beide Seiten gleich oft trainieren.</string>
+    <string name="stage_push_tempo_name">Tempo 3-2</string>
+    <string name="stage_push_tempo_desc">3 Sekunden runter, 2 Sekunden Pause unten, kraftvoll hoch.</string>
+    <string name="stage_push_tempo_tech">Langsam und kontrolliert absenken, unten Spannung halten.</string>
+
+    <!-- Ziehen -->
+    <string name="stage_pull_row_name">Rudern unter dem Tisch</string>
+    <string name="stage_pull_row_desc">Unter einen stabilen Tisch legen und die Brust zur Tischkante ziehen.</string>
+    <string name="stage_pull_row_tech">Tisch vorher auf Stabilität prüfen. Körper gerade wie im Unterarmstütz, Brust Richtung Tischkante.</string>
+    <string name="stage_pull_pullup_name">Klimmzüge</string>
+    <string name="stage_pull_pullup_desc">Klimmzüge an einer Stange.</string>
+    <string name="stage_pull_pullup_tech">Brust Richtung Stange, unten Arme fast strecken, ohne Schwung.</string>
+
+    <!-- Beine -->
+    <string name="stage_squat_squat_name">Kniebeugen</string>
+    <string name="stage_squat_squat_desc">Kniebeugen mit dem eigenen Körpergewicht.</string>
+    <string name="stage_squat_squat_tech">Fersen am Boden, Knie in Richtung der Zehen, Rücken gerade.</string>
+    <string name="stage_squat_bss_name">Bulgarian Split Squats</string>
+    <string name="stage_squat_bss_desc">Einbeinige Kniebeuge mit erhöhtem hinterem Fuß.</string>
+    <string name="stage_squat_bss_tech">Hinterer Fuß auf Stuhl/Sofa, hinteres Knie fast am Boden. Bei Gleichgewichtsproblemen Hand an der Wand.</string>
+    <string name="stage_bss_bss_name">Bulgarian Split Squats</string>
+    <string name="stage_bss_bss_desc">Für Dichteblock und Abschluss am schweren Tag, je Bein gezählt.</string>
+    <string name="stage_bss_bss_tech">Hinterer Fuß auf Stuhl/Sofa, hinteres Knie fast am Boden. Bei Gleichgewichtsproblemen Hand an der Wand.</string>
+
+    <!-- Schock -->
+    <string name="stage_jump_squat_name">Jumpsquats</string>
+    <string name="stage_jump_squat_desc">Explosive Strecksprünge aus der Kniebeuge.</string>
+    <string name="stage_jump_squat_tech">Weich landen, Knie über den Zehenspitzen.</string>
+    <string name="stage_explosive_pushup_name">Explosive Liegestütze</string>
+    <string name="stage_explosive_pushup_desc">Liegestütze mit so viel Kraft, dass die Hände kurz abheben.</string>
+    <string name="stage_explosive_pushup_tech">Hände heben kurz ab. Erleichterung: Hände auf Sofa oder stabiler Bank.</string>
+    <string name="stage_depth_jump_name">Niedersprung</string>
+    <string name="stage_depth_jump_desc">Von einer ca. 30 cm hohen Stufe heruntersteigen, landen und sofort explosiv hochspringen.</string>
+    <string name="stage_depth_jump_tech">Erst nach Wochen Grundlagenarbeit. Weich und stabil landen, Knie nicht nach innen.</string>
+
+    <!-- Fremdtermine / Aktivitätsarten (/PF5710/) -->
+    <string name="appointment_boxing">Boxen</string>
+    <string name="activity_swimming">Schwimmen</string>
+    <string name="activity_cycling">Radfahren</string>
+    <string name="activity_running">Laufen</string>
+    <string name="activity_hiking">Wandern/Spazieren</string>
+    <string name="activity_other">Sonstiges</string>
+    <string name="activity_boxing_extra">Boxen (Zusatzeinheit)</string>
+</resources>

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- /PF2150/ Alle UI-Texte deutsch in Ressourcen. Texte nach Pflichtenheft Kap. 5/6 und Anhang C. -->
+<resources>
+    <string name="app_name">Trainingsplan</string>
+
+    <!-- Navigation (/PF6110/) -->
+    <string name="nav_today">Heute</string>
+    <string name="nav_week">Woche</string>
+    <string name="nav_history">Verlauf</string>
+    <string name="nav_exercises">Übungen</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <!-- Tagestypen (/PF6020/: immer zusätzlich als Text) -->
+    <string name="daytype_heavy">SCHWER</string>
+    <string name="daytype_medium">MITTEL</string>
+    <string name="daytype_light">LEICHT</string>
+    <string name="daytype_rest">RUHE</string>
+
+    <string name="weekday_mon">Montag</string>
+    <string name="weekday_tue">Dienstag</string>
+    <string name="weekday_wed">Mittwoch</string>
+    <string name="weekday_thu">Donnerstag</string>
+    <string name="weekday_fri">Freitag</string>
+    <string name="weekday_sat">Samstag</string>
+    <string name="weekday_sun">Sonntag</string>
+
+    <string name="movement_push">Drücken</string>
+    <string name="movement_pull">Ziehen</string>
+    <string name="movement_legs">Beine</string>
+    <string name="movement_plyo">Schockmethode (Plyometrie)</string>
+
+    <!-- Aktionen -->
+    <string name="action_back">Zurück</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_undo">Rückgängig</string>
+    <string name="action_done">Fertig</string>
+    <string name="action_apply">Übernehmen</string>
+    <string name="action_no_thanks">Nein danke</string>
+    <string name="action_now">Jetzt</string>
+    <string name="action_later">Später</string>
+    <string name="action_reset">Zurücksetzen</string>
+    <string name="action_reset_default">Standard</string>
+    <string name="action_reset_group">Gruppe auf Standard zurücksetzen</string>
+    <string name="action_reset_to_plan">Wie geplant</string>
+    <string name="action_change_day_type">Tagestyp ändern</string>
+    <string name="action_activity_quick">Fremdeinheit +</string>
+    <string name="action_pause_training">Training pausieren</string>
+    <string name="action_end_pause">Pause beenden</string>
+    <string name="action_start_max_test">Max-Test starten</string>
+    <string name="action_open_gtg">Alle verteilten Sätze</string>
+    <string name="action_log_set">Abhaken</string>
+    <string name="action_delete_set">Satz löschen</string>
+    <string name="action_skip_today">Heute auslassen</string>
+    <string name="action_unskip">Wieder aufnehmen</string>
+    <string name="action_edit_week_plan">Wochenplan bearbeiten</string>
+    <string name="action_plan_activity">Fremdeinheit planen</string>
+    <string name="action_prev_week">Vorige Woche</string>
+    <string name="action_next_week">Nächste Woche</string>
+    <string name="action_current_week">Zur aktuellen Woche</string>
+    <string name="action_stage_up">Stufe hoch</string>
+    <string name="action_stage_down">Stufe runter</string>
+    <string name="action_set_manual">Manuell festlegen</string>
+    <string name="action_reset_computed">Auf berechnet zurücksetzen</string>
+    <string name="symbol_minus">−</string>
+    <string name="symbol_plus">+</string>
+
+    <string name="error_save_failed">Konnte nicht speichern – erneut versuchen</string>
+
+    <!-- Heute (/PF6210/) -->
+    <string name="today_header">%1$s, %2$s · KW %3$d</string>
+    <string name="today_paused_label">PAUSIERT</string>
+    <string name="mark_deload">Deload</string>
+    <string name="mark_adjusted">angepasst – geplant: %1$s</string>
+    <string name="banner_deload">Deload-Woche: Technik sauber halten, halbes Volumen.</string>
+    <string name="banner_paused">Training pausiert.</string>
+    <string name="banner_manual">Tagestyp manuell geändert: %1$s → %2$s</string>
+    <string name="banner_open_max_tests">Max-Test offen: %1$s</string>
+    <string name="today_appointment">Heute: %1$s %2$s–%3$s Uhr</string>
+    <string name="today_shoulder_hint">Sätze tagsüber erledigen – Schultern und Arme für den Abend schonen.</string>
+    <string name="today_no_blocks">Für heute ist nichts geplant.</string>
+    <string name="note_label">Wie fühlte es sich an?</string>
+    <string name="status_open">offen</string>
+    <string name="status_done">erledigt</string>
+    <string name="status_skipped">ausgelassen</string>
+    <string name="status_dropped">entfallen</string>
+
+    <string name="block_gtg">Verteilte Sätze</string>
+    <string name="block_shock">Schockmethode</string>
+    <string name="block_shock_detail">%1$s · %2$d × %3$d</string>
+    <string name="block_ladder">Leitern</string>
+    <string name="block_ladder_detail">%1$d Leitern je Bewegung · Drücken bis %2$d · Ziehen bis %3$d</string>
+    <string name="block_bss">Bulgarian Split Squats</string>
+    <string name="block_bss_detail">%1$d Sätze je Bein · 1–3 Wdh. in Reserve</string>
+    <string name="block_density">Dichteblock</string>
+    <string name="block_density_detail">%1$s · %2$d Min</string>
+    <string name="block_tech_check">Technik-Check</string>
+    <string name="block_tech_check_detail">Einmal je Übung: letzte Wiederholung langsam? Hüfte durchgehangen? Luft angehalten?</string>
+    <string name="block_rest">Ruhetag</string>
+    <string name="rest_hints">Protein über den Tag verteilt, genug essen, ausreichend schlafen. Das Training setzt das Signal – Essen und Erholung bauen auf.</string>
+    <string name="rest_no_reminders">Heute keine Satz-Erinnerungen.</string>
+    <string name="block_interim_review">Zwischenauswertung</string>
+    <string name="block_interim_review_detail">Rückblick auf die Woche bis gestern.</string>
+    <string name="block_joint_check">Gelenk-Check</string>
+    <string name="block_joint_check_detail">Ellbogen, Brust, Schultern auf einer Skala von 1 bis 5.</string>
+
+    <string name="dialog_day_type_title">Tagestyp ändern</string>
+    <string name="dialog_day_type_planned">Geplant: %1$s</string>
+
+    <!-- Verteilte Sätze (/PF6230/, /PF5320/, Anhang C) -->
+    <string name="title_gtg">Verteilte Sätze</string>
+    <string name="gtg_set_size">Satzgröße %1$d</string>
+    <string name="gtg_set_size_manual">Satzgröße %1$d (manuell)</string>
+    <string name="gtg_progress">%1$d/%2$d</string>
+    <string name="gtg_progress_sets">%1$d / %2$d Sätze</string>
+    <string name="gtg_a11y_log">Satz %1$s abhaken, %2$d von %3$d erledigt</string>
+    <string name="gtg_logged">Gezählt: %1$s %2$d/%3$d</string>
+    <string name="gtg_logged_early">Weniger als %1$d Min seit dem letzten Satz – gezählt. Lieber kurz warten, damit der Satz sauber bleibt.</string>
+    <string name="gtg_no_max_test">Noch kein Max-Test – Mindest-Satzgröße gilt.</string>
+    <string name="gtg_target_reached">Tagesziel erreicht – weitere Sätze bleiben möglich.</string>
+    <string name="gtg_tap_hint">Tippen = Satz abhaken · lange drücken = Wiederholungen eingeben</string>
+    <string name="gtg_last_set">Letzter Satz: %1$s Uhr</string>
+    <string name="gtg_gap_countdown">Mindestabstand erreicht in %1$s</string>
+    <string name="gtg_ready">bereit</string>
+    <string name="gtg_sets_today">Sätze heute</string>
+    <string name="gtg_set_row">%1$s · %2$s · %3$d Wdh.</string>
+    <string name="gtg_set_early">früher als Mindestabstand</string>
+    <string name="gtg_none_today">Heute sind keine verteilten Sätze geplant.</string>
+    <string name="gtg_rule_of_thumb">Faustregel: Könntest du den Satz 15 Minuten später in gleicher Qualität wiederholen? Wenn nicht: übertrieben. Jeder Satz endet mit dem Gefühl, dass noch mehr gegangen wäre.</string>
+    <string name="dialog_reps_title">Wiederholungen</string>
+    <string name="dialog_reps_label">Saubere Wiederholungen</string>
+
+    <!-- Woche (/PF6220/) -->
+    <string name="week_title">KW %1$d</string>
+    <string name="week_range">%1$s – %2$s</string>
+    <string name="week_program_week">Programmwoche %1$d</string>
+    <string name="week_planned">geplant: %1$s</string>
+    <string name="week_appointment">%1$s %2$s–%3$s</string>
+    <string name="title_week_edit">Wochenplan bearbeiten</string>
+    <string name="week_edit_shock">Schock-Übung</string>
+    <string name="week_edit_none">keine</string>
+    <string name="week_edit_locked">(gesperrt)</string>
+    <string name="week_edit_density">Dichteblock</string>
+    <string name="week_edit_fixed">feste Übung</string>
+    <string name="week_edit_alternate">wöchentlich wechseln</string>
+    <string name="week_edit_alternate_second">Zweite Übung (jede zweite Woche)</string>
+    <string name="dialog_applies_title">Änderung gilt ab</string>
+    <string name="dialog_applies_text">Ab wann soll der geänderte Wochenplan gelten? Vergangene Tage bleiben unverändert.</string>
+
+    <!-- Übungen (/PF6310/) -->
+    <string name="exercise_stage">Stufe: %1$s</string>
+    <string name="exercise_gtg_on">Verteilte Sätze: an</string>
+    <string name="exercise_gtg_off">Verteilte Sätze: aus</string>
+    <string name="exercise_gtg_toggle">Verteilte Sätze für diese Übung</string>
+    <string name="exercise_set_size">Satzgröße</string>
+    <string name="exercise_set_size_current">Aktuell</string>
+    <string name="exercise_set_size_computed">berechnet wären</string>
+    <string name="exercise_stages">Stufen</string>
+    <string name="exercise_current">aktuell</string>
+    <string name="exercise_max_history">Max-Tests</string>
+    <string name="exercise_max_row">%1$s: %2$d Wdh. (%3$s) → Satzgröße %4$d</string>
+    <string name="exercise_stage_history">Stufenwechsel</string>
+    <string name="exercise_change_row">%1$s: %2$s → %3$s</string>
+    <string name="dialog_override_title">Satzgröße manuell</string>
+    <string name="dialog_override_label">Wiederholungen je Satz (1–100)</string>
+    <string name="dialog_stage_max_test_title">Neue Stufe</string>
+    <string name="dialog_stage_max_test_text">Jetzt Max-Test für die neue Stufe? Bis dahin bleibt die alte Satzgröße.</string>
+
+    <!-- Max-Test (/PF6280/) -->
+    <string name="title_max_test">Max-Test</string>
+    <string name="maxtest_open">Offene Max-Tests</string>
+    <string name="maxtest_exercise">Übung</string>
+    <string name="maxtest_stage">Stufe</string>
+    <string name="maxtest_hint">Nur saubere Wiederholungen zählen – bei der ersten unsauberen aufhören.</string>
+    <string name="maxtest_mode_counter">Zähler</string>
+    <string name="maxtest_mode_number">Zahl</string>
+    <string name="maxtest_counter_a11y">Wiederholung zählen, bisher %1$d</string>
+    <string name="maxtest_minus_one">−1</string>
+    <string name="maxtest_number_label">Saubere Wiederholungen (0–500)</string>
+    <string name="maxtest_result">Ergebnis</string>
+    <string name="maxtest_formula">%1$d × %2$d %% = %3$d Wdh. je Satz</string>
+    <string name="maxtest_override_kept">Manuelle Satzgröße %1$d bleibt – berechnet wären %2$d.</string>
+    <string name="maxtest_new">Neuer Test</string>
+    <string name="suggest_up">Stufe hoch auf „%1$s“?</string>
+    <string name="suggest_down">Stufe runter auf „%1$s“?</string>
+    <string name="suggest_push_easier">Leichtere Variante?</string>
+    <string name="suggest_push_easier_text">Je aufrechter, desto leichter. Verringere die Höhe mit den Wochen.</string>
+
+    <!-- Einstellungen (/PF6320/) -->
+    <string name="settings_search">Einstellungen durchsuchen</string>
+    <string name="settings_no_hits">Keine Treffer.</string>
+    <string name="settings_invalid">Wert nicht zulässig – nicht gespeichert.</string>
+    <string name="settings_tables">Weitere Einstellungen dieser Gruppe</string>
+    <string name="settings_value_off">aus</string>
+    <string name="settings_table_entry">Listen-Einstellung /%1$s/ – Bearbeitung folgt in einem späteren Meilenstein</string>
+    <string name="settings_value_default">Standard</string>
+    <string name="dialog_reset_group_title">Gruppe zurücksetzen?</string>
+    <string name="dialog_reset_group_text">Alle Einstellungen der Gruppe „%1$s“ auf Standard zurücksetzen?</string>
+    <string name="reentry_tier_upto">bis %1$d Tage: %2$d %%</string>
+    <string name="reentry_tier_above">über %1$d Tage: %2$d %%</string>
+    <string name="reentry_tier_maxtest">" + neuer Max-Test"</string>
+
+    <!-- Platzhalter (noch nicht umgesetzte Ziele) -->
+    <string name="placeholder_text">Dieser Bereich folgt in Meilenstein %1$s.</string>
+    <string name="title_shock">Schockmethode</string>
+    <string name="title_ladder">Leitern</string>
+    <string name="title_bss">Bulgarian Split Squats</string>
+    <string name="title_density">Dichteblock</string>
+    <string name="title_rest_day">Ruhetag / Auswertung</string>
+    <string name="title_week_review">Wochenauswertung</string>
+    <string name="title_activity">Fremdeinheit erfassen/planen</string>
+    <string name="title_activity_types">Aktivitätsarten verwalten</string>
+    <string name="title_pause">Pause und Anpassung</string>
+    <string name="title_reliability">Zuverlässigkeit</string>
+    <string name="title_data">Daten: Export, Import, Backup</string>
+    <string name="title_help">Hilfe und Glossar</string>
+    <string name="title_onboarding">Ersteinrichtung</string>
+    <string name="title_table_settings">Listen-Einstellungen</string>
+</resources>
