@@ -70,4 +70,4 @@ Gerätespektrum erprobt.
 
 ## Lizenz
 
-Noch keine Lizenz festgelegt. Bis dahin gilt: Ansehen ist erlaubt, Weiterverwenden nur nach Rückfrage beim Autor.
+MIT-Lizenz, siehe [LICENSE](LICENSE).
