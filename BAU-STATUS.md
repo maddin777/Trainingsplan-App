@@ -70,6 +70,13 @@ Neue Tests:
 4. `.\gradlew.bat assembleRelease --offline` → `app\build\outputs\apk\release\app-release.apk` (signiert). Ohne Datei entsteht wie bisher `app-release-unsigned.apk`.
 5. `versionCode` in `app/build.gradle.kts` vor jedem verteilten Build erhöhen (jetzt 5).
 
+## Änderung 13.12.2026: Beine nicht dreimal hintereinander
+
+Nutzerwunsch (zu intensiv, Schock + BSS am selben Tag und danach noch Dichteblock für die Beine):
+- `DayProgramBuilder`: Am schweren Tag entfällt der BSS-Block, wenn die Schock-Übung eine Beinübung ist (`jump_squat`, `depth_jump`). Mit Test.
+- Standardwochenplan (nur Neuinstallation): Dienstag-Dichteblock jetzt Ziehen/Drücken im Wechsel statt Bulgarian Split Squats. Beine damit nur Mo (Sprünge) und Sa (BSS).
+- **Bestehende Installation:** `WeekPlanMigration` (aufgerufen aus `PlanCoordinator.run()`) stellt den Dienstag einmalig um, aber nur, wenn er noch genau dem alten Standard entspricht (mittel, fest, Bulgarian Split Squats); eine vom Nutzer geänderte Vorlage bleibt unberührt. Das Flag liegt in den SharedPreferences `migrations` (`tuesday_upper_2026_12_13`).
+
 ## Änderungswünsche 16.11.2026 (Wartung)
 
 Auf Wunsch des Auftraggebers, bewusst abweichend vom Pflichtenheft (Änderung der Werte aus /LE320/, /LE330/):

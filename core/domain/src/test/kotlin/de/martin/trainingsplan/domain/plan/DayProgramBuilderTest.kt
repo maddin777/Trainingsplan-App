@@ -17,6 +17,7 @@ import de.martin.trainingsplan.domain.model.ItemStatus
 import de.martin.trainingsplan.domain.model.TemplateDay
 import de.martin.trainingsplan.domain.settings.Settings
 import de.martin.trainingsplan.domain.settings.SettingsCatalog
+import de.martin.trainingsplan.domain.model.Movement
 import org.junit.jupiter.api.Test
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -34,6 +35,7 @@ class DayProgramBuilderTest {
         statuses: List<DayItemStatus> = emptyList(),
         weekIndex: Int = 0,
         templateDay: TemplateDay = days.getValue(date.dayOfWeek),
+        exercises: List<de.martin.trainingsplan.domain.model.Exercise> = TestData.exercises,
     ): DayProgram {
         val planned = templateDay.dayType
         val eff = if (type == null) EffectiveDay(planned, null, paused = true, source = DayTypeSource.PAUSE)
@@ -41,7 +43,7 @@ class DayProgramBuilderTest {
         return DayProgramBuilder.build(
             DayProgramInput(
                 date, eff, isDeload, VolumeFactors.compute(isDeload, settings, null), settings, templateDay,
-                TestData.exercises, statuses, weekIndex,
+                exercises, statuses, weekIndex,
             ),
         )
     }
@@ -59,6 +61,15 @@ class DayProgramBuilderTest {
         assertThat(ladder.pullTopRung).isEqualTo(3)
         assertThat((p.blocks[3] as ProgramBlock.Bss).setsPerSide).isEqualTo(3)
         assertThat(build(mon.plusDays(5)).blocks.filterIsInstance<ProgramBlock.Shock>().single().exerciseId).isEqualTo("ex-explosive-pushup")
+    }
+
+    @Test
+    fun `leg shock exercise replaces BSS block, upper body shock keeps it`() {
+        val jump = TestData.exercise("ex-jump-squat", "jump_squat", Movement.PLYO, null, gtgCapable = false, gtgEnabled = false, densityCapable = false, sortOrder = 50)
+        val expl = TestData.exercise("ex-explosive-pushup", "explosive_pushup", Movement.PLYO, null, gtgCapable = false, gtgEnabled = false, densityCapable = false, sortOrder = 60)
+        val all = TestData.exercises + jump + expl
+        assertThat(keys(build(mon, exercises = all))).containsExactly("GTG", "SHOCK", "LADDER")
+        assertThat(keys(build(mon.plusDays(5), exercises = all))).containsExactly("GTG", "SHOCK", "LADDER", "BSS")
     }
 
     @Test

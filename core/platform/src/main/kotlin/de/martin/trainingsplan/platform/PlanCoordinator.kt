@@ -41,6 +41,7 @@ class PlanCoordinator @Inject constructor(
     private val errorLog: ErrorLog,
     private val widget: de.martin.trainingsplan.platform.widget.WidgetUpdater,
     private val shortcuts: de.martin.trainingsplan.platform.shortcut.ActivityShortcuts,
+    private val weekPlanMigration: WeekPlanMigration,
 ) {
     private val started = AtomicBoolean(false)
     private val mutex = Mutex()
@@ -56,6 +57,7 @@ class PlanCoordinator @Inject constructor(
     /** Ein Durchlauf der Pipeline; jeder Schritt einzeln abgesichert (ein Fehler blockiert die Alarme nicht). */
     suspend fun run() = mutex.withLock {
         val today = clock.today()
+        step("weekPlanMigration") { weekPlanMigration.run() }
         step("reconcile") { reconcileAdjustments() }
         step("trainingDay") { ensureTrainingDay(today) }
         step("completion") { updateCompletion(today) }

@@ -83,7 +83,8 @@ object SeedData {
     /** /PF5020/ Standardwochenplan; ISO-Wochentag → (Typ, Schock, Dichte-Modus, Dichte, Dichte-Alternative). */
     val weekPlan: List<Array<Any?>> = listOf(
         arrayOf(1, "HEAVY", "ex-jump-squat", "NONE", null, null),
-        arrayOf(2, "MEDIUM", null, "FIXED", "ex-bss", null),
+        // Beine nur Mo (Schock) und Sa (BSS): Dienstag Oberkörper-Dichteblock, So wechselt Push/Pull.
+        arrayOf(2, "MEDIUM", null, "ALTERNATE", "ex-pull", "ex-push"),
         arrayOf(3, "LIGHT", null, "NONE", null, null),
         arrayOf(4, "REST", null, "NONE", null, null),
         arrayOf(5, "LIGHT", null, "NONE", null, null),

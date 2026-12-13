@@ -128,8 +128,10 @@ object DayProgramBuilder {
 
         when (type) {
             DayType.HEAVY -> {
+                var legShock = false
                 shockExercise(input)?.let { planned ->
                     val exId = rowOf(ItemKeys.SHOCK)?.overrideExerciseId ?: planned
+                    legShock = input.exercises.firstOrNull { it.id == exId }?.builtinKey in LEG_SHOCK_KEYS
                     blocks += ProgramBlock.Shock(
                         exerciseId = exId,
                         sets = VolumeFactors.scale(s[SettingsCatalog.shockSets], pctOf(ItemKeys.SHOCK, f.shockSetsPct)),
@@ -145,7 +147,10 @@ object DayProgramBuilder {
                     order = s[SettingsCatalog.ladderOrder],
                     status = statusOf(ItemKeys.LADDER),
                 )
-                blocks += ProgramBlock.Bss(VolumeFactors.scale(BSS_SETS_PER_SIDE, pctOf(ItemKeys.BSS, f.bssSetsPct)), statusOf(ItemKeys.BSS))
+                // Beine nicht doppelt: Ist die Schock-Übung eine Beinübung, entfallen die Bulgarian Split Squats (Nutzerwunsch 13.12.2026).
+                if (!legShock) {
+                    blocks += ProgramBlock.Bss(VolumeFactors.scale(BSS_SETS_PER_SIDE, pctOf(ItemKeys.BSS, f.bssSetsPct)), statusOf(ItemKeys.BSS))
+                }
             }
             DayType.MEDIUM -> {
                 densityExercise(input)?.let { planned ->
@@ -217,4 +222,7 @@ object DayProgramBuilder {
     }
 
     const val BSS_SETS_PER_SIDE = 3
+
+    /** Schock-Übungen, die die Beine belasten (`builtinKey`). */
+    private val LEG_SHOCK_KEYS = setOf("jump_squat", "depth_jump")
 }
