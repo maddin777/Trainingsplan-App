@@ -10,7 +10,7 @@ Den Block unten liest die Harness maschinell: `schluessel: wert` oder `schluesse
 `- eintrag`-Zeilen darunter.
 
 ```harness
-status: aktiv
+status: erledigt
 ziel: Der Nutzer stellt je Tagestyp (schwer, mittel, leicht) selbst zusammen, welche Bloecke (inkl. freier Satzbloecke) in welcher Reihenfolge laufen, und kann alle Anzahlen ab 1 einstellen
 ergebnis: ein Commit pro Einheit auf master, installierte Debug-APK; Push erst nach Rueckfrage
 scope:
