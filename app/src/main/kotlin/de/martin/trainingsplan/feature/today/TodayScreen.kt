@@ -516,6 +516,13 @@ private fun BlockCardInner(
             onOpen = { onOpenRoute(DensityRoute) },
             onSkip = { vm.setBlockSkipped(block.itemKey, it) },
         )
+        is ProgramBlock.SetBlock -> SessionBlock(
+            title = builtinText(exName(block.exerciseId)),
+            detail = stringResource(R.string.block_sets_detail, block.sets, block.reps, block.restSec),
+            status = block.status,
+            onOpen = { onOpenRoute(de.martin.trainingsplan.ui.nav.SetBlockRoute(block.itemKey)) },
+            onSkip = { vm.setBlockSkipped(block.itemKey, it) },
+        )
         is ProgramBlock.TechCheck -> SessionBlock(
             title = stringResource(R.string.block_tech_check),
             detail = stringResource(R.string.block_tech_check_detail),

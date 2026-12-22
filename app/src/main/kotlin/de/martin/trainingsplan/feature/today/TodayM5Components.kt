@@ -114,6 +114,7 @@ internal fun DroppedSection(s: TodayUiState.Content, onOpenRoute: (Any) -> Unit)
                     is ProgramBlock.Ladder -> R.string.block_ladder to LadderRoute()
                     is ProgramBlock.Bss -> R.string.block_bss to BssRoute
                     is ProgramBlock.Density -> R.string.block_density to DensityRoute
+                    is ProgramBlock.SetBlock -> R.string.block_sets to de.martin.trainingsplan.ui.nav.SetBlockRoute(b.itemKey)
                     else -> R.string.block_tech_check to null
                 }
                 Card(Modifier.fillMaxWidth()) {

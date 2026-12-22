@@ -257,6 +257,15 @@ class DataTransferRepositoryImpl @Inject constructor(
                 )
             }
         }
+        query("SELECT x.*, e.name AS ex_name, e.movement AS ex_movement FROM set_log x JOIN exercise e ON e.id = x.exercise_id ORDER BY x.completed_at").use { c ->
+            while (c.moveToNext()) {
+                val (t, z) = localTime(c.l("completed_at"), zone)
+                rows += mapOf(
+                    "typ" to "SATZBLOCK_SATZ", "id" to c.s("id"), "eltern_id" to c.s("item_key"), "datum" to c.s("date"), "uhrzeit" to t, "zeitzone" to z,
+                    "uebung" to text(c.s("ex_name")), "bewegung" to c.s("ex_movement"), "satz_nr" to c.s("idx"), "wdh_ist" to c.s("reps"),
+                )
+            }
+        }
         query("SELECT * FROM self_assessment ORDER BY recorded_at").use { c ->
             while (c.moveToNext()) {
                 val (t, z) = localTime(c.l("recorded_at"), zone)
@@ -546,7 +555,7 @@ class DataTransferRepositoryImpl @Inject constructor(
             "exercise", "exercise_stage", "max_test_request", "max_test", "progression_change",
             "training_day", "day_item_status", "gtg_set",
             "ladder_session", "ladder_movement", "ladder", "ladder_rung", "ladder_reduction",
-            "density_block", "density_set", "shock_session", "shock_set", "bss_session", "bss_set",
+            "density_block", "density_set", "shock_session", "shock_set", "bss_session", "bss_set", "set_log",
             "self_assessment", "week_review", "warning_event", "reminder_window", "quiet_period",
             "activity_template", "activity_entry", "pause", "day_adjustment", "week_override",
         )
@@ -566,14 +575,14 @@ class DataTransferRepositoryImpl @Inject constructor(
         val LOG_TABLES = setOf(
             "appointment_exception", "max_test_request", "max_test", "progression_change", "training_day", "day_item_status", "gtg_set",
             "ladder_session", "ladder_movement", "ladder", "ladder_rung", "ladder_reduction", "density_block", "density_set",
-            "shock_session", "shock_set", "bss_session", "bss_set", "self_assessment", "week_review", "warning_event",
+            "shock_session", "shock_set", "bss_session", "bss_set", "set_log", "self_assessment", "week_review", "warning_event",
             "activity_entry", "pause", "day_adjustment", "week_override",
         )
 
         /** WHERE-Klausel je Protokolltabelle für RANGE (Platzhalter abwechselnd from/to) und Anzahl Platzhalter. */
         fun rangeFilter(table: String): Pair<String, Int>? = when (table) {
             "training_day", "day_item_status", "gtg_set", "max_test", "progression_change", "ladder_session", "density_block",
-            "shock_session", "bss_session", "self_assessment", "warning_event", "activity_entry", "day_adjustment", "appointment_exception" ->
+            "shock_session", "bss_session", "set_log", "self_assessment", "warning_event", "activity_entry", "day_adjustment", "appointment_exception" ->
                 "date BETWEEN ? AND ?" to 2
             "max_test_request" -> "created_date BETWEEN ? AND ?" to 2
             "week_review", "week_override" -> "week_start BETWEEN ? AND ?" to 2
@@ -863,6 +872,19 @@ internal class CsvImporter(
                 if (id == null && has("SELECT 1 FROM bss_set WHERE session_id = ? AND side = ? AND idx = ?", sessionId, side, idx)) return skip(typ)
                 insert("bss_set", typ, ContentValues().apply {
                     put("id", id ?: Ids.newId()); put("session_id", sessionId); put("side", side); put("idx", idx)
+                    put("reps", r["wdh_ist"]?.toIntOrNull()?.coerceIn(0, 100) ?: error("wdh_ist")); put("completed_at", at ?: dayStart(date))
+                })
+            }
+            "SATZBLOCK_SATZ" -> {
+                val itemKey = r["eltern_id"]?.takeIf { it.startsWith("SET:") } ?: error("eltern_id")
+                val exerciseId = itemKey.split(':')[1]
+                if (!exists("exercise", exerciseId)) error("uebung")
+                val idx = r["satz_nr"]?.toIntOrNull()?.takeIf { it >= 1 } ?: error("satz_nr")
+                val (at, _) = instant(r)
+                if (id != null && exists("set_log", id)) return skip(typ)
+                if (has("SELECT 1 FROM set_log WHERE date = ? AND item_key = ? AND idx = ?", date, itemKey, idx)) return skip(typ)
+                insert("set_log", typ, ContentValues().apply {
+                    put("id", id ?: Ids.newId()); put("date", date); put("item_key", itemKey); put("exercise_id", exerciseId); put("idx", idx)
                     put("reps", r["wdh_ist"]?.toIntOrNull()?.coerceIn(0, 100) ?: error("wdh_ist")); put("completed_at", at ?: dayStart(date))
                 })
             }

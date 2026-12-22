@@ -9,6 +9,7 @@ import androidx.room.Transaction
 import androidx.room.Upsert
 import de.martin.trainingsplan.data.db.entity.BssSessionEntity
 import de.martin.trainingsplan.data.db.entity.BssSetEntity
+import de.martin.trainingsplan.data.db.entity.SetLogEntity
 import de.martin.trainingsplan.data.db.entity.DensityBlockEntity
 import de.martin.trainingsplan.data.db.entity.DensitySetEntity
 import de.martin.trainingsplan.data.db.entity.LadderEntity
@@ -138,6 +139,15 @@ interface SessionDao {
 
     @Query("DELETE FROM bss_set WHERE id = :id")
     suspend fun deleteBssSet(id: String)
+
+    // ---- Freie Satzblöcke
+    @Query("SELECT * FROM set_log WHERE date BETWEEN :from AND :to ORDER BY completed_at")
+    fun observeSetLogs(from: String, to: String): Flow<List<SetLogEntity>>
+
+    @Insert suspend fun insertSetLog(s: SetLogEntity)
+
+    @Query("DELETE FROM set_log WHERE id = :id")
+    suspend fun deleteSetLog(id: String)
 
     // ---- Selbsteinschätzung
     @Insert suspend fun insertAssessment(a: SelfAssessmentEntity)

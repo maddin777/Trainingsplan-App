@@ -96,6 +96,7 @@ fun DaySummaryScreen(onBack: () -> Unit, vm: DaySummaryViewModel = hiltViewModel
                         is ProgramBlock.Bss -> R.string.block_bss
                         is ProgramBlock.Density -> R.string.block_density
                         is ProgramBlock.TechCheck -> R.string.block_tech_check
+                        is ProgramBlock.SetBlock -> R.string.block_sets
                         else -> null
                     }
                     if (title != null) {

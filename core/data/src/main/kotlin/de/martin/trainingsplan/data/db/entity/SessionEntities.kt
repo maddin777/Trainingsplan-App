@@ -213,6 +213,18 @@ data class BssSetEntity(
     @ColumnInfo(name = "completed_at") val completedAt: Long,
 )
 
+// ---------------------------------------------------------------- Freie Satzblöcke (DB v2)
+@Entity(tableName = "set_log", indices = [Index(value = ["date", "item_key", "idx"], unique = true)])
+data class SetLogEntity(
+    @PrimaryKey val id: String,
+    val date: String,
+    @ColumnInfo(name = "item_key") val itemKey: String,
+    @ColumnInfo(name = "exercise_id") val exerciseId: String,
+    val idx: Int,
+    val reps: Int,
+    @ColumnInfo(name = "completed_at") val completedAt: Long,
+)
+
 // ---------------------------------------------------------------- Selbsteinschätzung /PF4220/
 @Entity(tableName = "self_assessment", indices = [Index("date")])
 data class SelfAssessmentEntity(

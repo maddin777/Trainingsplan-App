@@ -36,7 +36,8 @@ class ObserveTrainingLogsUseCase @Inject constructor(
             sessionRepo.observeDensityBetween(from, to),
             sessionRepo.observeBssBetween(from, to),
         ) { s, l, d, b -> TrainingLogs(shock = s, ladder = l, density = d, bss = b) }
-        return combine(gtgRepo.observeSets(from, to), sessions, maxTestRepo.observeMaxTests(), activityRepo.observeEntries(from, to)) { g, s, m, a ->
+        val withSets = combine(sessions, sessionRepo.observeSetLogs(from, to)) { s, sets -> s.copy(setLogs = sets) }
+        return combine(gtgRepo.observeSets(from, to), withSets, maxTestRepo.observeMaxTests(), activityRepo.observeEntries(from, to)) { g, s, m, a ->
             s.copy(gtgSets = g, maxTests = m.filter { !it.date.isBefore(from) && !it.date.isAfter(to) }, activities = a)
         }
     }

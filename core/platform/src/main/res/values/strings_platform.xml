@@ -89,4 +89,5 @@
     <string name="notif_tech_ok">Technik ok</string>
     <string name="notif_tech_issue">Auffällig</string>
     <string name="timer_stopwatch_running">Stoppuhr läuft</string>
+    <string name="timer_set_rest">Satzpause</string>
 </resources>

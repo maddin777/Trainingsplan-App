@@ -216,4 +216,24 @@
     <string name="title_help">Hilfe und Glossar</string>
     <string name="title_onboarding">Ersteinrichtung</string>
     <string name="title_table_settings">Listen-Einstellungen</string>
+    <string name="block_sets">Satzblock</string>
+    <string name="block_sets_detail">%1$d × %2$d Wdh. · Pause %3$d s</string>
+    <string name="title_composition">Einheiten zusammensetzen</string>
+    <string name="composition_hint">Gilt ab heute. Vergangene Tage bleiben unverändert. Welche Übung Schock und Dichteblock haben, steht weiter im Wochenplan.</string>
+    <string name="composition_up">Nach oben</string>
+    <string name="composition_down">Nach unten</string>
+    <string name="composition_edit">Ändern</string>
+    <string name="composition_remove">Entfernen</string>
+    <string name="composition_add">+ %1$s</string>
+    <string name="composition_add_sets">+ Eigener Satzblock</string>
+    <string name="composition_sets_label">%1$s: %2$d × %3$d · Pause %4$d s</string>
+    <string name="composition_sets">Sätze</string>
+    <string name="composition_reps">Wiederholungen</string>
+    <string name="composition_rest">Pause (s)</string>
+    <string name="composition_save">Speichern</string>
+    <string name="setblock_progress">Satz %1$d von %2$d · %3$d Wdh.</string>
+    <string name="setblock_set_done">Satz geschafft</string>
+    <string name="setblock_undo">Letzten Satz zurücknehmen</string>
+    <string name="timer_set_rest_label">Pause</string>
+    <string name="day_setblock_row">%1$s: %2$d Sätze × %3$d Wdh.</string>
 </resources>

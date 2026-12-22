@@ -92,21 +92,22 @@ private val topLevels = listOf(
 class TimerBarViewModel @Inject constructor(val timers: TimerController) : ViewModel()
 
 /** Route des Ablaufs zu einem Timer (Tipp auf Leiste/Benachrichtigung → zurück zum Ablauf). */
-fun routeForTimer(kind: TimerKind?): Any = when (kind) {
+fun routeForTimer(kind: TimerKind?, refId: String? = null): Any = when (kind) {
     TimerKind.DENSITY -> DensityRoute
     TimerKind.LADDER_REST -> LadderRoute()
     TimerKind.SHOCK_REST -> ShockRoute()
     TimerKind.STOPWATCH -> StopwatchRoute()
+    TimerKind.SET_REST -> if (refId != null) SetBlockRoute(refId) else TodayRoute
     else -> TodayRoute
 }
 
 /** Sprungziel „ziel[:referenz]" aus Benachrichtigung/Verknüpfung → Route (M7: Auswertung, Max-Test, Fremdeinheit, Technik-Check). */
-fun routeForOpen(open: String, timerKind: TimerKind?): Any? {
+fun routeForOpen(open: String, timerKind: TimerKind?, timerRef: String? = null): Any? {
     val target = open.substringBefore(':')
     val ref = open.substringAfter(':', "").ifEmpty { null }
     return when (target) {
         AppIntents.OPEN_GTG -> GtgRoute()
-        AppIntents.OPEN_TIMER -> routeForTimer(timerKind)
+        AppIntents.OPEN_TIMER -> routeForTimer(timerKind, timerRef)
         AppIntents.OPEN_DATA -> DataRoute
         AppIntents.OPEN_REVIEW -> ReviewRoute(weekStart = ref)
         AppIntents.OPEN_MAXTEST -> MaxTestRoute()
@@ -147,7 +148,7 @@ fun AppNavHost(
     LaunchedEffect(open) {
         val o = open
         if (o != null) {
-            routeForOpen(o, timerStates.firstOrNull { it.isActive }?.kind ?: timerStates.firstOrNull()?.kind)?.let { navController.navigate(it) }
+            (timerStates.firstOrNull { it.isActive } ?: timerStates.firstOrNull()).let { routeForOpen(o, it?.kind, it?.refId) }?.let { navController.navigate(it) }
             pendingOpen.value = null
         }
     }
@@ -158,7 +159,7 @@ fun AppNavHost(
     Scaffold(
         bottomBar = {
             Column {
-                if (activeTimer != null) TimerBar(activeTimer, timerVm.timers) { navController.navigate(routeForTimer(activeTimer.kind)) }
+                if (activeTimer != null) TimerBar(activeTimer, timerVm.timers) { navController.navigate(routeForTimer(activeTimer.kind, activeTimer.refId)) }
                 NavigationBar {
                     topLevels.forEachIndexed { i, t ->
                         NavigationBarItem(
@@ -252,6 +253,8 @@ fun AppNavHost(
             composable<DataRoute> { de.martin.trainingsplan.feature.data.DataScreen(onBack = back) }
             composable<HelpRoute> { entry -> de.martin.trainingsplan.feature.help.HelpScreen(onBack = back, topic = entry.toRoute<HelpRoute>().topic) }
             composable<DensityRoute> { DensityScreen(onBack = back) }
+            composable<CompositionRoute> { de.martin.trainingsplan.feature.composition.CompositionScreen(onBack = back) }
+            composable<SetBlockRoute> { de.martin.trainingsplan.feature.setblock.SetBlockScreen(onBack = back) }
             composable<PlaceholderRoute> { entry ->
                 val kind = runCatching { PlaceholderKind.valueOf(entry.toRoute<PlaceholderRoute>().kind) }.getOrNull()
                 PlaceholderScreen(kind = kind, onBack = back)
@@ -291,6 +294,7 @@ private fun TimerBar(t: TimerState, timers: TimerController, onOpen: () -> Unit)
             TimerKind.LADDER_REST -> R.string.timer_kind_ladder
             TimerKind.SHOCK_REST -> R.string.timer_kind_shock
             TimerKind.STOPWATCH -> R.string.timer_kind_stopwatch
+            TimerKind.SET_REST -> R.string.timer_set_rest_label
         },
     )
     val remaining = ((t.remainingMs(now) ?: t.elapsedMs(now)) + 999) / 1000

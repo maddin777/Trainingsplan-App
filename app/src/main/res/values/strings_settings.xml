@@ -238,4 +238,6 @@
     <string name="unit_cm">%1$d cm</string>
     <string name="unit_d">%1$d Tage</string>
     <string name="unit_none">%1$d</string>
+    <string name="setting_bss_sets">Split Squats: Sätze je Bein</string>
+    <string name="setting_bss_legrule">Split Squats nach Bein-Schock weglassen</string>
 </resources>

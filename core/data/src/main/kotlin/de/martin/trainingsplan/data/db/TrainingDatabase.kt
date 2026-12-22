@@ -15,6 +15,7 @@ import de.martin.trainingsplan.data.db.entity.AppSettingEntity
 import de.martin.trainingsplan.data.db.entity.AppointmentExceptionEntity
 import de.martin.trainingsplan.data.db.entity.BssSessionEntity
 import de.martin.trainingsplan.data.db.entity.BssSetEntity
+import de.martin.trainingsplan.data.db.entity.SetLogEntity
 import de.martin.trainingsplan.data.db.entity.DayAdjustmentEntity
 import de.martin.trainingsplan.data.db.entity.DayItemStatusEntity
 import de.martin.trainingsplan.data.db.entity.DensityBlockEntity
@@ -80,6 +81,7 @@ import de.martin.trainingsplan.data.db.entity.WeekTemplateEntity
         ShockSetEntity::class,
         BssSessionEntity::class,
         BssSetEntity::class,
+        SetLogEntity::class,
         SelfAssessmentEntity::class,
         WeekReviewEntity::class,
         WarningEventEntity::class,
@@ -115,9 +117,9 @@ abstract class TrainingDatabase : RoomDatabase() {
     // Export/Import und „Alle Daten löschen" arbeiten generisch über SupportSQLiteDatabase (DataTransferRepositoryImpl).
 
     companion object {
-        const val VERSION = 1
+        const val VERSION = 2
         const val NAME = "trainingsplan.db"
         /** Anzahl Tabellen aus Kap. 4.2 (Schema-Test). */
-        const val TABLE_COUNT = 37
+        const val TABLE_COUNT = 38
     }
 }

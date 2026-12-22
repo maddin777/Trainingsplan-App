@@ -98,11 +98,18 @@ class ShockViewModel @Inject constructor(
     private val reps = MutableStateFlow(0)
     private var setStartedAt: Instant? = null
     val weekInfo = MutableStateFlow<ShockWeekInfo?>(null)
+    /** Folgt im Tagesprogramm direkt auf den Schock ein Leiter-Block? Nur dann wird verkettet. */
+    val laddersFollow = MutableStateFlow(false)
+    val shockBeforeLadders = MutableStateFlow(true)
 
     init {
         viewModelScope.launch {
             val ctx = observeContext.snapshot(date, date)
             val s = ctx.settings
+            val blocks = ctx.program(date).blocks
+            laddersFollow.value = blocks.getOrNull(blocks.indexOfFirst { it is ProgramBlock.Shock } + 1) is ProgramBlock.Ladder
+            val ladderAt = blocks.indexOfFirst { it is ProgramBlock.Ladder }
+            shockBeforeLadders.value = ladderAt < 0 || blocks.indexOfFirst { it is ProgramBlock.Shock } < ladderAt
             block.value = ctx.program(date).startable.filterIsInstance<ProgramBlock.Shock>().firstOrNull()
                 ?: ProgramBlock.Shock(DEFAULT_SHOCK, s[SettingsCatalog.shockSets], s[SettingsCatalog.shockReps], s[SettingsCatalog.shockRestSec], de.martin.trainingsplan.domain.model.ItemStatus.OPEN)
             weekInfo.value = runCatching { shock.weekInfo(date) }.getOrNull()
@@ -200,6 +207,8 @@ fun ShockScreen(onBack: () -> Unit, chain: Boolean, onNext: () -> Unit, vm: Shoc
     var abort by rememberSaveable { mutableStateOf(false) }
     var unlockDialog by rememberSaveable { mutableStateOf(false) }
     var rirFor by rememberSaveable { mutableStateOf(false) }
+    val laddersFollow by vm.laddersFollow.collectAsStateWithLifecycle()
+    val shockBeforeLadders by vm.shockBeforeLadders.collectAsStateWithLifecycle()
     val scope = androidx.compose.runtime.rememberCoroutineScope()
 
     Scaffold(topBar = {
@@ -216,7 +225,7 @@ fun ShockScreen(onBack: () -> Unit, chain: Boolean, onNext: () -> Unit, vm: Shoc
             Text(stringResource(R.string.shock_no_cardio), style = MaterialTheme.typography.bodyMedium)
             week?.let { w ->
                 if (w.exceedsLimit) Text(stringResource(R.string.shock_week_limit, w.weeklyCount, w.maxPerWeek), color = MaterialTheme.colorScheme.error)
-                if (w.laddersStartedToday && s.session == null) Text(stringResource(R.string.shock_ladders_first), color = MaterialTheme.colorScheme.error)
+                if (w.laddersStartedToday && shockBeforeLadders && s.session == null) Text(stringResource(R.string.shock_ladders_first), color = MaterialTheme.colorScheme.error)
             }
             val ex = s.exercise
             SectionCard(builtinText(ex?.name)) {
@@ -259,8 +268,8 @@ fun ShockScreen(onBack: () -> Unit, chain: Boolean, onNext: () -> Unit, vm: Shoc
                 }
                 ShockEngine.Phase.COMPLETED, ShockEngine.Phase.ABORTED -> {
                     Text(stringResource(R.string.shock_done, s.session?.sets?.size ?: 0), style = MaterialTheme.typography.titleMedium)
-                    if (chain) BigActionButton(stringResource(R.string.action_next_ladders), onClick = onNext)
-                    BigActionButton(stringResource(R.string.action_to_today), onClick = onBack, outlined = chain)
+                    if (chain && laddersFollow) BigActionButton(stringResource(R.string.action_next_ladders), onClick = onNext)
+                    BigActionButton(stringResource(R.string.action_to_today), onClick = onBack, outlined = chain && laddersFollow)
                 }
             }
             s.session?.sets?.forEach { set -> Text(stringResource(R.string.shock_set_row, set.idx, set.reps)) }

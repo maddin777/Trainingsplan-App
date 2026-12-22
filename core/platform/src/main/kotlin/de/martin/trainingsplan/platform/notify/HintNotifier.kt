@@ -52,6 +52,7 @@ class HintNotifier @Inject constructor(
             if (c.bss) add(context.getString(R.string.notif_morning_bss))
             c.densityExerciseId?.let { add(context.getString(R.string.notif_morning_density, text(exerciseName(it)))) }
             if (c.techCheck) add(context.getString(R.string.notif_morning_tech))
+            c.setExerciseIds.distinct().forEach { id -> exerciseName(id)?.let { add(it) } }
         }
         val gtg = c.gtgSets?.let { context.getString(R.string.notif_morning_gtg, it) }
         return listOfNotNull(parts.joinToString(", ").ifEmpty { null }, gtg).joinToString(" · ").ifEmpty { context.getString(R.string.notif_morning_free) } + "."

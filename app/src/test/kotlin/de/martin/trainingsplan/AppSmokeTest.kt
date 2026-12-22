@@ -133,6 +133,28 @@ class AppSmokeTest {
         rule.onNodeWithText("Fehlerprotokoll").assertExists()
     }
 
+    /** Einheiten zusammensetzen: für jeden Tagestyp einen Satzblock anlegen. */
+    @Test
+    fun composeSetBlockPerDayType() {
+        skipOnboarding()
+        rule.onAllNodesWithText("Einstellungen").onFirst().performClick()
+        waitForText("G01", substring = true)
+        rule.onNodeWithText("G01", substring = true).performClick()
+        waitForText("Einheiten zusammensetzen")
+        rule.onNodeWithText("Einheiten zusammensetzen").performClick()
+        waitForText("Gilt ab heute", substring = true)
+        listOf("Schwer", "Mittel", "Leicht").forEach { type ->
+            rule.onAllNodesWithText(type, ignoreCase = true).onFirst().performClick()
+            rule.onNode(hasScrollAction()).performScrollToNode(hasText("+ Eigener Satzblock"))
+            rule.onNodeWithText("+ Eigener Satzblock").performClick()
+            waitForText("Speichern")
+            rule.onNodeWithText("Speichern").performClick()
+            rule.waitUntil(20_000) {
+                runCatching { rule.onNode(hasScrollAction()).performScrollToNode(hasText("3 × 8 · Pause 60 s", substring = true)) }.isSuccess
+            }
+        }
+    }
+
     @Test
     fun reliabilityAndTableEditorsAreReachable() {
         skipOnboarding()

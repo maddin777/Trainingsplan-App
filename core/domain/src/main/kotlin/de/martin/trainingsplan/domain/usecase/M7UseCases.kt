@@ -472,6 +472,7 @@ data class MorningHintContent(
     val techCheck: Boolean,
     /** Satzziel je Übung (verteilte Sätze), null = keine. */
     val gtgSets: Int?,
+    val setExerciseIds: List<String> = emptyList(),
 )
 
 /** /PF6450/ „Heute: SCHWER – Schock (Jumpsquats), Leitern, Split Squats · 8 Sätze je Übung über den Tag". */
@@ -489,6 +490,7 @@ class MorningHintUseCase @Inject constructor(private val observeContext: Observe
             bss = active.any { it is ProgramBlock.Bss },
             densityExerciseId = active.filterIsInstance<ProgramBlock.Density>().firstOrNull()?.exerciseId,
             techCheck = active.any { it is ProgramBlock.TechCheck },
+            setExerciseIds = active.filterIsInstance<ProgramBlock.SetBlock>().map { it.exerciseId },
             gtgSets = p.gtg?.items?.firstOrNull()?.target?.target,
         )
     }

@@ -14,6 +14,7 @@ import de.martin.trainingsplan.domain.model.LoadLevel
 import de.martin.trainingsplan.domain.model.MaxTest
 import de.martin.trainingsplan.domain.model.Movement
 import de.martin.trainingsplan.domain.model.SessionStatus
+import de.martin.trainingsplan.domain.model.SetLog
 import de.martin.trainingsplan.domain.model.ShockSession
 import de.martin.trainingsplan.domain.plan.DayProgram
 import de.martin.trainingsplan.domain.plan.ProgramBlock
@@ -29,11 +30,12 @@ data class TrainingLogs(
     val bss: List<BssSession> = emptyList(),
     val maxTests: List<MaxTest> = emptyList(),
     val activities: List<ActivityEntry> = emptyList(),
+    val setLogs: List<SetLog> = emptyList(),
 ) {
     fun on(date: LocalDate) = TrainingLogs(
         gtgSets.filter { it.date == date }, shock.filter { it.date == date }, ladder.filter { it.date == date },
         density.filter { it.date == date }, bss.filter { it.date == date }, maxTests.filter { it.date == date },
-        activities.filter { it.date == date },
+        activities.filter { it.date == date }, setLogs.filter { it.date == date },
     )
 
     fun between(from: LocalDate, to: LocalDate): TrainingLogs {
@@ -41,13 +43,13 @@ data class TrainingLogs(
         return TrainingLogs(
             gtgSets.filter { it.date.inRange() }, shock.filter { it.date.inRange() }, ladder.filter { it.date.inRange() },
             density.filter { it.date.inRange() }, bss.filter { it.date.inRange() }, maxTests.filter { it.date.inRange() },
-            activities.filter { it.date.inRange() },
+            activities.filter { it.date.inRange() }, setLogs.filter { it.date.inRange() },
         )
     }
 
     val isEmpty: Boolean
         get() = gtgSets.isEmpty() && shock.isEmpty() && ladder.isEmpty() && density.isEmpty() && bss.isEmpty() &&
-            maxTests.isEmpty() && activities.isEmpty()
+            maxTests.isEmpty() && activities.isEmpty() && setLogs.isEmpty()
 }
 
 /**
@@ -72,7 +74,7 @@ object CompletionCalculator {
                         values += minOf(1.0, done.toDouble() / m)
                     }
                 }
-                is ProgramBlock.Shock, is ProgramBlock.Ladder, is ProgramBlock.Bss, is ProgramBlock.Density ->
+                is ProgramBlock.Shock, is ProgramBlock.Ladder, is ProgramBlock.Bss, is ProgramBlock.Density, is ProgramBlock.SetBlock ->
                     values += sessionValue(b, logs.on(program.date))
                 else -> Unit // TECH_CHECK und Ruhetag-Inhalte zählen nicht
             }
@@ -84,6 +86,10 @@ object CompletionCalculator {
     private fun sessionValue(b: ProgramBlock, logs: TrainingLogs): Double {
         if (b.status == ItemStatus.DONE) return 1.0
         if (b.status == ItemStatus.SKIPPED_TODAY) return 0.0
+        if (b is ProgramBlock.SetBlock) {
+            val done = logs.setLogs.count { it.itemKey == b.itemKey }
+            return if (done >= b.sets) 1.0 else if (done > 0) 0.5 else 0.0
+        }
         val statuses: List<Pair<SessionStatus, Boolean>> = when (b.itemKey) {
             ItemKeys.SHOCK -> logs.shock.map { it.status to it.sets.isNotEmpty() }
             ItemKeys.LADDER -> logs.ladder.map { s -> s.status to s.movements.any { m -> m.ladders.any { it.rungs.isNotEmpty() } } }

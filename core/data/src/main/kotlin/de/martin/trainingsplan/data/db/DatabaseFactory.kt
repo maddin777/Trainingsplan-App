@@ -37,7 +37,7 @@ object DatabaseFactory {
         Room.databaseBuilder(context, TrainingDatabase::class.java, TrainingDatabase.NAME)
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
             .addCallback(seedCallback(clock))
-            // .addMigrations(...)  // TODO: ab DB v2
+            .addMigrations(de.martin.trainingsplan.data.db.migration.MIGRATION_1_2)
             .build()
 
     fun createInMemory(context: Context, clock: AppClock): TrainingDatabase =

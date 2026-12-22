@@ -47,6 +47,9 @@ import kotlinx.serialization.Serializable
 /** `weekStart` null = aktuelle Woche; `interim` = Zwischenauswertung bis gestern (Ruhetag). */
 @Serializable data class ReviewRoute(val weekStart: String? = null, val interim: Boolean = false)
 @Serializable data class DaySummaryRoute(val date: String? = null)
+/** Eigene Zusammenstellung der Tagestypen und freier Satzblock. */
+@Serializable data object CompositionRoute
+@Serializable data class SetBlockRoute(val itemKey: String)
 @Serializable data object DataRoute
 /** M7: `topic` = Abschnitt für kontextbezogene „?"-Sprünge (/PF6330/), null = Anfang. */
 @Serializable data class HelpRoute(val topic: String? = null)

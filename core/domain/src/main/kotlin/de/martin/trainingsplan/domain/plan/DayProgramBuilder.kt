@@ -45,6 +45,16 @@ sealed class ProgramBlock {
         override val itemKey: String = ItemKeys.DENSITY
     }
 
+    /** Freier Satzblock (eigene Zusammenstellung). */
+    data class SetBlock(
+        override val itemKey: String,
+        val exerciseId: String,
+        val sets: Int,
+        val reps: Int,
+        val restSec: Int,
+        override val status: ItemStatus,
+    ) : ProgramBlock()
+
     data class TechCheck(override val status: ItemStatus) : ProgramBlock() { override val itemKey: String = ItemKeys.TECH_CHECK }
     data object RestInfo : ProgramBlock() { override val itemKey = "REST_INFO"; override val status = ItemStatus.OPEN }
     data object InterimReview : ProgramBlock() { override val itemKey = "INTERIM_REVIEW"; override val status = ItemStatus.OPEN }
@@ -118,42 +128,54 @@ object DayProgramBuilder {
         val pctOf: (String, Int) -> Int = { key, dayPct -> minOf(dayPct, rowOf(key)?.volumePct ?: 100) }
         val blocks = mutableListOf<ProgramBlock>()
 
-        if (type != DayType.REST && type in s[SettingsCatalog.gtgDayTypes]) {
-            val target = GtgTarget.compute(s, f.gtgSetsPct)
-            val items = gtgExercises(input.exercises).map { ex ->
-                GtgItem(ex.id, target, statusOf(ItemKeys.gtg(ex.id)))
-            }
-            if (items.isNotEmpty()) blocks += ProgramBlock.Gtg(items)
+        if (type == DayType.REST) {
+            blocks += ProgramBlock.RestInfo
+            blocks += ProgramBlock.InterimReview
+            blocks += ProgramBlock.JointCheck
+            return DayProgram(input.date, eff, input.isDeload, f, blocks, dropped(input, blocks))
         }
+        val specs = DayComposition.of(s, type, input.date)
+        // Eigene Zusammenstellung gilt wörtlich; beim Standard filtert zusätzlich /LE335/.
+        val gtgAllowed = DayComposition.isCustom(s, type, input.date) || type in s[SettingsCatalog.gtgDayTypes]
+        val shockId = if (BlockSpec.Shock in specs) {
+            shockExercise(input)?.let { rowOf(ItemKeys.SHOCK)?.overrideExerciseId ?: it }
+        } else {
+            null
+        }
+        val legShock = input.exercises.firstOrNull { it.id == shockId }?.builtinKey in LEG_SHOCK_KEYS
+        val seenSets = mutableMapOf<String, Int>()
 
-        when (type) {
-            DayType.HEAVY -> {
-                var legShock = false
-                shockExercise(input)?.let { planned ->
-                    val exId = rowOf(ItemKeys.SHOCK)?.overrideExerciseId ?: planned
-                    legShock = input.exercises.firstOrNull { it.id == exId }?.builtinKey in LEG_SHOCK_KEYS
+        specs.forEach { spec ->
+            when (spec) {
+                BlockSpec.Gtg -> if (gtgAllowed) {
+                    val target = GtgTarget.compute(s, f.gtgSetsPct)
+                    val items = gtgExercises(input.exercises).map { ex -> GtgItem(ex.id, target, statusOf(ItemKeys.gtg(ex.id))) }
+                    if (items.isNotEmpty()) blocks += ProgramBlock.Gtg(items)
+                }
+                BlockSpec.Shock -> if (shockId != null) {
                     blocks += ProgramBlock.Shock(
-                        exerciseId = exId,
+                        exerciseId = shockId,
                         sets = VolumeFactors.scale(s[SettingsCatalog.shockSets], pctOf(ItemKeys.SHOCK, f.shockSetsPct)),
                         reps = s[SettingsCatalog.shockReps],
                         restSec = s[SettingsCatalog.shockRestSec],
                         status = statusOf(ItemKeys.SHOCK),
                     )
                 }
-                blocks += ProgramBlock.Ladder(
+                BlockSpec.Ladder -> blocks += ProgramBlock.Ladder(
                     ladderCount = VolumeFactors.scale(s[SettingsCatalog.ladderCount], pctOf(ItemKeys.LADDER, f.ladderCountPct)),
                     pushTopRung = s[SettingsCatalog.ladderPushTopRung],
                     pullTopRung = s.ladderPullTopRungEffective,
                     order = s[SettingsCatalog.ladderOrder],
                     status = statusOf(ItemKeys.LADDER),
                 )
-                // Beine nicht doppelt: Ist die Schock-Übung eine Beinübung, entfallen die Bulgarian Split Squats (Nutzerwunsch 13.12.2026).
-                if (!legShock) {
-                    blocks += ProgramBlock.Bss(VolumeFactors.scale(BSS_SETS_PER_SIDE, pctOf(ItemKeys.BSS, f.bssSetsPct)), statusOf(ItemKeys.BSS))
+                // Beine nicht doppelt: nach einer Bein-Schock-Übung entfallen die Split Squats (abschaltbar).
+                BlockSpec.Bss -> if (!(legShock && s[SettingsCatalog.bssLegRule])) {
+                    blocks += ProgramBlock.Bss(
+                        VolumeFactors.scale(s[SettingsCatalog.bssSets], pctOf(ItemKeys.BSS, f.bssSetsPct)),
+                        statusOf(ItemKeys.BSS),
+                    )
                 }
-            }
-            DayType.MEDIUM -> {
-                densityExercise(input)?.let { planned ->
+                BlockSpec.Density -> densityExercise(input)?.let { planned ->
                     val exId = rowOf(ItemKeys.DENSITY)?.overrideExerciseId ?: planned
                     blocks += ProgramBlock.Density(
                         exerciseId = exId,
@@ -161,12 +183,20 @@ object DayProgramBuilder {
                         status = statusOf(ItemKeys.DENSITY),
                     )
                 }
-            }
-            DayType.LIGHT -> blocks += ProgramBlock.TechCheck(statusOf(ItemKeys.TECH_CHECK))
-            DayType.REST -> {
-                blocks += ProgramBlock.RestInfo
-                blocks += ProgramBlock.InterimReview
-                blocks += ProgramBlock.JointCheck
+                BlockSpec.TechCheck -> blocks += ProgramBlock.TechCheck(statusOf(ItemKeys.TECH_CHECK))
+                is BlockSpec.Sets -> if (input.exercises.any { it.id == spec.exerciseId && it.active }) {
+                    val base = ItemKeys.sets(spec.exerciseId, spec.sets, spec.reps)
+                    val n = seenSets.merge(base, 1, Int::plus)!!
+                    val itemKey = "$base#$n"
+                    blocks += ProgramBlock.SetBlock(
+                        itemKey = itemKey,
+                        exerciseId = spec.exerciseId,
+                        sets = VolumeFactors.scale(spec.sets, pctOf(itemKey, f.bssSetsPct)),
+                        reps = spec.reps,
+                        restSec = spec.restSec,
+                        status = statusOf(itemKey),
+                    )
+                }
             }
         }
         return DayProgram(input.date, eff, input.isDeload, f, blocks, dropped(input, blocks))
@@ -188,6 +218,7 @@ object DayProgramBuilder {
                 is ProgramBlock.Bss -> b.copy(status = st)
                 is ProgramBlock.Density -> b.copy(status = st)
                 is ProgramBlock.TechCheck -> b.copy(status = st)
+                is ProgramBlock.SetBlock -> b.copy(status = st)
                 else -> null
             }
         }
@@ -221,6 +252,7 @@ object DayProgramBuilder {
         }
     }
 
+    /** Standard für die Split-Squat-Sätze je Bein (einstellbar über `bss.sets`). */
     const val BSS_SETS_PER_SIDE = 3
 
     /** Schock-Übungen, die die Beine belasten (`builtinKey`). */

@@ -1,6 +1,6 @@
 # BAU-STATUS – Trainingsplan-App „Dreckige Methode der Sowjets"
 
-Stand: 22.11.2026 · Grundlage: `Pflichtenheft.md` (v1.1), `Lastenheft.md` (v1.4) · App-Version `0.8.0-m8` (versionCode 5)
+Stand: 22.12.2026 · Grundlage: `Pflichtenheft.md` (v1.1), `Lastenheft.md` (v1.4) · App-Version `0.9.0` (versionCode 6)
 
 ## M8 Robustheit + Wunsch-Umfang (/PF9090/) – 22.11.2026
 
@@ -69,6 +69,13 @@ Neue Tests:
    Alternativ an einem anderen Ort ablegen und mit `.\gradlew.bat assembleRelease -PkeystoreProperties=D:/Sicher/keystore.properties` angeben.
 4. `.\gradlew.bat assembleRelease --offline` → `app\build\outputs\apk\release\app-release.apk` (signiert). Ohne Datei entsteht wie bisher `app-release-unsigned.apk`.
 5. `versionCode` in `app/build.gradle.kts` vor jedem verteilten Build erhöhen (jetzt 5).
+
+## Änderung 22.12.2026: Einheiten selbst zusammensetzen (Version 0.9.0)
+
+- **Einstellungen → Wochenplan → Einheiten zusammensetzen**: je Tagestyp (schwer, mittel, leicht) Bausteine wählen, sortieren, entfernen und eigene Satzblöcke (Übung, Sätze, Wdh., Pause) anlegen. Gilt ab dem Tag der Änderung; vergangene Tage behalten ihren Stand (`domain/plan/DayComposition`). Ohne eigene Auswahl bleibt alles wie bisher.
+- **Satzblock**: Satz für Satz abhaken, Pausentimer mit Signalton, letzter Satz zurücknehmbar; erscheint im Tagesverlauf und in JSON-/CSV-Export. Neue Tabelle `set_log`, **DB-Schema v2** mit `MIGRATION_1_2`.
+- **Split Squats**: Sätze je Bein einstellbar, Regel „nach Bein-Schock weglassen" abschaltbar (beides in der Gruppe Leitern).
+- **Minimum 1** für verteilte Sätze, Schock-Sätze und -Wiederholungen, Leiter-Anzahl und Dichteblock-Minuten; „Erfüllt ab" wird beim Senken des Satzziels mitgezogen.
 
 ## Änderung 13.12.2026: Beine nicht dreimal hintereinander
 

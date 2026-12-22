@@ -89,6 +89,7 @@ object LoadConflictDetector {
         is ProgramBlock.Shock -> setOfNotNull(areaOfExercise(exercises[block.exerciseId]))
         is ProgramBlock.Ladder -> setOf(LoadArea.PUSH, LoadArea.PULL_SHOULDERS)
         is ProgramBlock.Bss -> setOf(LoadArea.LEGS)
+        is ProgramBlock.SetBlock -> setOfNotNull(areaOfExercise(exercises[block.exerciseId]))
         is ProgramBlock.Density -> setOfNotNull(areaOfExercise(exercises[block.exerciseId]))
         else -> emptySet()
     }

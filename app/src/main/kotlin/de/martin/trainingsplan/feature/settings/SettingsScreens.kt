@@ -174,6 +174,13 @@ fun SettingsGroupScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            if (vm.group == SettingGroup.WEEK_PLAN) {
+                item {
+                    Card(Modifier.fillMaxWidth().clickable { onOpenRoute(de.martin.trainingsplan.ui.nav.CompositionRoute) }) {
+                        Text(stringResource(R.string.title_composition), Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
+                    }
+                }
+            }
             items(keys, key = { it.key }) { key ->
                 val highlighted = key.key == vm.highlightKey
                 Card(

@@ -136,6 +136,9 @@ data class DensityBlock(
 // ------------------------------------------------------------------ BSS /PF4210/
 enum class Side { LEFT, RIGHT }
 
+/** Ein abgehakter Satz eines freien Satzblocks. */
+data class SetLog(val id: String, val date: LocalDate, val itemKey: String, val exerciseId: String, val idx: Int, val reps: Int, val completedAt: Instant)
+
 data class BssSet(val id: String, val sessionId: String, val side: Side, val idx: Int, val reps: Int, val completedAt: Instant)
 
 data class BssSession(
@@ -155,7 +158,7 @@ data class BssSession(
 enum class AssessmentRef { LADDER, DENSITY, GTG, SHOCK, BSS }
 
 // ------------------------------------------------------------------ Timer /PF4360/
-enum class TimerKind { DENSITY, LADDER_REST, SHOCK_REST, STOPWATCH }
+enum class TimerKind { DENSITY, LADDER_REST, SHOCK_REST, STOPWATCH, SET_REST }
 enum class TimerRunState { RUNNING, PAUSED, FINISHED, CANCELLED }
 
 /**

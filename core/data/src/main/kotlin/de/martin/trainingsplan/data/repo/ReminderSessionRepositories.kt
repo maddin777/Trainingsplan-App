@@ -286,6 +286,14 @@ class SessionRepositoryImpl @Inject constructor(private val db: TrainingDatabase
     override suspend fun addBssSet(s: BssSet) = dao.insertBssSet(BssSetEntity(s.id, s.sessionId, s.side.name, s.idx, s.reps, s.completedAt.toEpochMilli()))
     override suspend fun deleteBssSet(id: String) = dao.deleteBssSet(id)
 
+    override fun observeSetLogs(from: LocalDate, to: LocalDate) = dao.observeSetLogs(from.toString(), to.toString()).map { l ->
+        l.map { de.martin.trainingsplan.domain.model.SetLog(it.id, LocalDate.parse(it.date), it.itemKey, it.exerciseId, it.idx, it.reps, it.completedAt.toInstant()) }
+    }
+    override suspend fun addSetLog(s: de.martin.trainingsplan.domain.model.SetLog) = dao.insertSetLog(
+        de.martin.trainingsplan.data.db.entity.SetLogEntity(s.id, s.date.toString(), s.itemKey, s.exerciseId, s.idx, s.reps, s.completedAt.toEpochMilli()),
+    )
+    override suspend fun deleteSetLog(id: String) = dao.deleteSetLog(id)
+
     override suspend fun addSessionRir(date: LocalDate, at: Instant, rir: Int, ref: AssessmentRef, refId: String) {
         val n = now()
         dao.insertAssessment(

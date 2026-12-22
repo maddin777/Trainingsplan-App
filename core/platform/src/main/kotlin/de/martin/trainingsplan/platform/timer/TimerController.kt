@@ -180,6 +180,7 @@ class TimerController @Inject constructor(
             TimerKind.DENSITY -> R.string.timer_density
             TimerKind.LADDER_REST -> R.string.timer_ladder_rest
             TimerKind.SHOCK_REST -> R.string.timer_shock_rest
+            TimerKind.SET_REST -> R.string.timer_set_rest
             TimerKind.STOPWATCH -> R.string.timer_stopwatch
         },
     )

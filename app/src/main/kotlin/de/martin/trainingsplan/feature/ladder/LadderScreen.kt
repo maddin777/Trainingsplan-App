@@ -97,12 +97,15 @@ class LadderViewModel @Inject constructor(
     private val pendingRest = MutableStateFlow<Int?>(null)
     val comparison = MutableStateFlow<LadderComparison?>(null)
     val shockFirstHint = MutableStateFlow(false)
+    /** Folgen direkt auf die Leitern die Split Squats? Nur dann wird verkettet. */
+    val bssFollows = MutableStateFlow(false)
 
     init {
         viewModelScope.launch {
             val ctx = observeContext.snapshot(date, date)
             val s = ctx.settings
             val program = ctx.program(date)
+            bssFollows.value = program.blocks.getOrNull(program.blocks.indexOfFirst { it is ProgramBlock.Ladder } + 1) is ProgramBlock.Bss
             block.value = program.startable.filterIsInstance<ProgramBlock.Ladder>().firstOrNull()
                 ?: ProgramBlock.Ladder(
                     LadderEngine.ladderCount(s, program.factors.ladderCountPct), s[SettingsCatalog.ladderPushTopRung],
@@ -111,7 +114,8 @@ class LadderViewModel @Inject constructor(
             comparison.value = runCatching { ladders.comparison(ctx.weekCalc.weekStart(date)) }.getOrNull()
             val shockPlanned = program.blocks.any { it is ProgramBlock.Shock && it.status == ItemStatus.OPEN }
             val shockDone = sessions.observeShock(date).first().any { it.sets.isNotEmpty() }
-            shockFirstHint.value = shockPlanned && !shockDone
+            val shockBefore = program.blocks.indexOfFirst { it is ProgramBlock.Shock } < program.blocks.indexOfFirst { it is ProgramBlock.Ladder }
+            shockFirstHint.value = shockPlanned && !shockDone && shockBefore
         }
     }
 
@@ -198,6 +202,7 @@ fun LadderScreen(onBack: () -> Unit, chain: Boolean, onNext: () -> Unit, vm: Lad
     var cleanRepsFor by rememberSaveable { mutableStateOf<Pair<Int, Int>?>(null) } // newTop, prefill
     var rir by rememberSaveable { mutableStateOf(false) }
 
+    val bssFollows by vm.bssFollows.collectAsStateWithLifecycle()
     Scaffold(topBar = {
         AppTopBar(stringResource(R.string.title_ladder), onBack) {
             de.martin.trainingsplan.ui.components.HelpButton(de.martin.trainingsplan.ui.components.HelpTopic.LADDER)
@@ -255,8 +260,8 @@ fun LadderScreen(onBack: () -> Unit, chain: Boolean, onNext: () -> Unit, vm: Lad
                 }
                 LadderEngine.Phase.COMPLETED, LadderEngine.Phase.ABORTED -> {
                     s.session?.let { Summary(it) }
-                    if (chain) BigActionButton(stringResource(R.string.action_next_bss), onClick = onNext)
-                    BigActionButton(stringResource(R.string.action_to_today), onClick = onBack, outlined = chain)
+                    if (chain && bssFollows) BigActionButton(stringResource(R.string.action_next_bss), onClick = onNext)
+                    BigActionButton(stringResource(R.string.action_to_today), onClick = onBack, outlined = chain && bssFollows)
                 }
             }
             Comparison(cmp, s.session)

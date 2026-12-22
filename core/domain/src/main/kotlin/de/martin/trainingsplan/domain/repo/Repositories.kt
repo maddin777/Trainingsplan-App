@@ -255,6 +255,10 @@ interface SessionRepository {
     suspend fun addBssSet(s: de.martin.trainingsplan.domain.model.BssSet)
     suspend fun deleteBssSet(id: String)
 
+    fun observeSetLogs(from: LocalDate, to: LocalDate): Flow<List<de.martin.trainingsplan.domain.model.SetLog>>
+    suspend fun addSetLog(s: de.martin.trainingsplan.domain.model.SetLog)
+    suspend fun deleteSetLog(id: String)
+
     /** /PF5660/ Reserve als `self_assessment AFTER_SESSION`. */
     suspend fun addSessionRir(date: LocalDate, at: Instant, rir: Int, ref: de.martin.trainingsplan.domain.model.AssessmentRef, refId: String)
 }

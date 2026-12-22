@@ -204,4 +204,5 @@ object ItemKeys {
     const val DENSITY = "DENSITY"
     const val TECH_CHECK = "TECH_CHECK"
     fun gtg(exerciseId: String) = "GTG:$exerciseId"
+    fun sets(exerciseId: String, sets: Int, reps: Int) = "SET:$exerciseId:${sets}x$reps"
 }

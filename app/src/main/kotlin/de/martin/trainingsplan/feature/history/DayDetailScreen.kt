@@ -133,7 +133,7 @@ fun DayDetailScreen(onBack: () -> Unit, onOpenRoute: (Any) -> Unit, vm: DayDetai
                     }
                 }
             }
-            val hasSessions = l.shock.isNotEmpty() || l.ladder.isNotEmpty() || l.density.isNotEmpty() || l.bss.isNotEmpty() || l.maxTests.isNotEmpty()
+            val hasSessions = l.shock.isNotEmpty() || l.ladder.isNotEmpty() || l.density.isNotEmpty() || l.bss.isNotEmpty() || l.setLogs.isNotEmpty() || l.maxTests.isNotEmpty()
             if (hasSessions) {
                 item {
                     SectionCard(stringResource(R.string.day_sessions)) {
@@ -143,6 +143,9 @@ fun DayDetailScreen(onBack: () -> Unit, onOpenRoute: (Any) -> Unit, vm: DayDetai
                         }
                         l.density.forEach { Text(stringResource(R.string.day_density_row, builtinText(ex(it.exerciseId)), it.sets.count { x -> x.counts }, sessionStatusLabel(it.status))) }
                         l.bss.forEach { Text(stringResource(R.string.day_bss_row, it.sets.size, sessionStatusLabel(it.status))) }
+                        l.setLogs.groupBy { it.itemKey }.values.forEach { sets ->
+                            Text(stringResource(R.string.day_setblock_row, builtinText(ex(sets.first().exerciseId)), sets.size, sets.first().reps))
+                        }
                         l.maxTests.forEach { Text(stringResource(R.string.day_max_row, builtinText(ex(it.exerciseId)), it.cleanReps)) }
                     }
                 }

@@ -10,13 +10,27 @@ Den Block unten liest die Harness maschinell: `schluessel: wert` oder `schluesse
 `- eintrag`-Zeilen darunter.
 
 ```harness
-status: inaktiv
-ziel:
-ergebnis:
+status: aktiv
+ziel: Der Nutzer stellt je Tagestyp (schwer, mittel, leicht) selbst zusammen, welche Bloecke (inkl. freier Satzbloecke) in welcher Reihenfolge laufen, und kann alle Anzahlen ab 1 einstellen
+ergebnis: ein Commit pro Einheit auf master, installierte Debug-APK; Push erst nach Rueckfrage
 scope:
+  - app/**
+  - core/**
+  - BAU-STATUS.md
 nie:
+  - Lastenheft.md
+  - Pflichtenheft.md
 fertig_wenn:
+  - Test belegt je Tagestyp eigene Blockauswahl und Reihenfolge im Tagesprogramm
+  - Test belegt, dass ohne eigene Auswahl das Programm wie bisher aussieht
+  - Test belegt Minimum 1 fuer Saetze, Wiederholungen, Leitern, Sprossen und Dichteblock-Minuten
+  - Bulgarian-Split-Squat-Saetze je Bein sind einstellbar (bisher fest 3)
+  - Freier Satzblock (Uebung, Saetze, Wdh., Pause) laesst sich anlegen und ausfuehren; jeder Satz wird gespeichert und steht im Tagesverlauf
+  - Test belegt Datenbank-Migration 1 nach 2 ohne Datenverlust
+  - Test belegt, dass eine geaenderte Zusammenstellung vergangene Tage nicht veraendert
+  - alle Unit-Tests und der Debug-Build sind gruen
 checks:
+  - powershell -NoProfile -ExecutionPolicy Bypass -File check.ps1
 haltepunkte: keine
 ```
 

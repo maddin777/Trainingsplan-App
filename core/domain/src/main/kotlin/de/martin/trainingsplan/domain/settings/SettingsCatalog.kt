@@ -56,7 +56,7 @@ object SettingsCatalog {
 
     // ---------------- G04 Verteilte Sätze ----------------
     /** /PF7320/ /LE320/ */
-    val gtgTargetSets = IntKey("gtg.targetSets", GTG, 5, "LE320", 2..12, search = listOf("Sätze", "Grease the Groove"))
+    val gtgTargetSets = IntKey("gtg.targetSets", GTG, 5, "LE320", 1..12, search = listOf("Sätze", "Grease the Groove"))
     /** /PF7325/ /LE325/ (zusätzlich ≤ gtg.targetSets, siehe [crossValidate]) */
     val gtgMinSetsFulfilled = IntKey("gtg.minSetsFulfilled", GTG, 5, "LE325", 1..8)
     /** /PF7330/ /LE330/ */
@@ -76,7 +76,7 @@ object SettingsCatalog {
     val ladderPullVariant = EnumKey("ladder.pull.variant", LADDER, PullVariant.PULLUP, "LE415", PullVariant.entries, listOf("Klimmzüge", "Rudern"))
     /** /PF7420/ Bereich hängt von der Variante ab (PULLUP 1–3, ROW 1–5), siehe [pullTopRungRange]. */
     val ladderPullTopRung = IntKey("ladder.pull.topRung", LADDER, 3, "LE420", 1..5)
-    val ladderCount = IntKey("ladder.count", LADDER, 5, "LE425", 3..5)
+    val ladderCount = IntKey("ladder.count", LADDER, 5, "LE425", 1..5)
     val ladderOrder = EnumKey("ladder.order", LADDER, LadderOrder.ALTERNATE, "LE430", LadderOrder.entries)
     val ladderRestBaseSec = IntKey("ladder.rest.baseSec", LADDER, 3, "LE440", 0..60, unit = "s")
     val ladderRestIncSec = IntKey("ladder.rest.incSec", LADDER, 3, "LE440", 0..15, unit = "s")
@@ -85,7 +85,7 @@ object SettingsCatalog {
     val ladderReductionApply = EnumKey("ladder.reduction.applyToRest", LADDER, ReductionApply.ASK, "LE460", ReductionApply.entries)
 
     // ---------------- G06 Dichteblock ----------------
-    val densityDurationMin = IntKey("density.durationMin", DENSITY, 15, "LE510", 5..30, unit = "min")
+    val densityDurationMin = IntKey("density.durationMin", DENSITY, 15, "LE510", 1..30, unit = "min")
     /** /PF7525/ Satzgröße Dichteblock je eingebauter Übung (NULL = aus Max-Test). */
     val densitySetSizeBss = NullableIntKey("density.setSize.bss", DENSITY, 5, "LE525", 1..30)
     val densitySetSizePush = NullableIntKey("density.setSize.push", DENSITY, null, "LE525", 1..30)
@@ -100,8 +100,8 @@ object SettingsCatalog {
 
     // ---------------- G07 Schockmethode ----------------
     val shockMaxPerWeek = IntKey("shock.maxPerWeek", SHOCK, 2, "LE610", 0..2)
-    val shockSets = IntKey("shock.sets", SHOCK, 5, "LE630", 3..5)
-    val shockReps = IntKey("shock.reps", SHOCK, 5, "LE630", 3..5)
+    val shockSets = IntKey("shock.sets", SHOCK, 5, "LE630", 1..5)
+    val shockReps = IntKey("shock.reps", SHOCK, 5, "LE630", 1..5)
     val shockRestSec = IntKey("shock.restSec", SHOCK, 90, "LE635", 60..120, step = 15, unit = "s")
     val shockDepthJumpUnlockWeeks = IntKey("shock.depthJump.unlockWeeks", SHOCK, 6, "LE640", 2..16)
     val shockDepthJumpHeightCm = IntKey("shock.depthJump.heightCm", SHOCK, 30, "LE645", 20..50, unit = "cm")
@@ -193,6 +193,15 @@ object SettingsCatalog {
     /** M8 /PF5690/: Zeitpunkt, zu dem der Wellen-Hinweis zuletzt gezeigt wurde (höchstens einmal je 14 Tage). */
     val waveHintShownAt = InstantKey("hint.wave.shownAt")
 
+    /** Split Squats (22.12.2026): Sätze je Bein und Regel „nach Bein-Schock weglassen". */
+    val bssSets = IntKey("bss.sets", LADDER, 3, "", 1..10, search = listOf("Split Squats"))
+    val bssLegRule = BoolKey("bss.legrule", LADDER, true, "", listOf("Split Squats", "Beine"))
+
+    /** Eigene Blockliste je Tagestyp, siehe `DayComposition`; null = Standard. */
+    val blocksHeavy = StringKey("plan.blocks.heavy", INTERNAL, null, "")
+    val blocksMedium = StringKey("plan.blocks.medium", INTERNAL, null, "")
+    val blocksLight = StringKey("plan.blocks.light", INTERNAL, null, "")
+
     /** Alle skalaren Schlüssel in Katalogreihenfolge. */
     val all: List<SettingKey<*>> = listOf(
         firstDayOfWeek, changeAppliesFrom,
@@ -219,6 +228,7 @@ object SettingsCatalog {
         pauseWarningsDuringPause,
         backupLastExportAt, backupLastReminderAt, shockDepthJumpManualUnlockAt, onboardingVersion, reliabilityBatteryPromptShownAt,
         shockLiveCounter, waveHintShownAt,
+        bssSets, bssLegRule, blocksHeavy, blocksMedium, blocksLight,
     )
 
     private val byKey: Map<String, SettingKey<*>> = all.associateBy { it.key }
@@ -246,7 +256,6 @@ object SettingsCatalog {
      */
     fun crossValidate(settings: Settings, key: SettingKey<*>, value: Any?): Boolean = when (key) {
         gtgMinSetsFulfilled -> (value as Int) <= settings[gtgTargetSets]
-        gtgTargetSets -> (value as Int) >= settings[gtgMinSetsFulfilled]
         ladderPullTopRung -> (value as Int) in pullTopRungRange(settings[ladderPullVariant])
         else -> true
     }
@@ -264,6 +273,9 @@ object SettingsCatalog {
                 mapOf(ladderPullTopRung to pullTopRungDefault(newVariant))
             } else emptyMap()
         }
+        // „Erfüllt ab" wird mit nach unten gezogen, damit das Satzziel bis 1 senkbar ist.
+        gtgTargetSets ->
+            if (settings[gtgMinSetsFulfilled] > value as Int) mapOf(gtgMinSetsFulfilled to value) else emptyMap()
         else -> emptyMap()
     }
 

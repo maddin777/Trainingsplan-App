@@ -226,6 +226,11 @@ class FakeAssessmentRepository : AssessmentRepository {
 
 /** Minimaler Sitzungs-Fake (Lesen für Warnungen/Verlauf). */
 class FakeSessionRepository : SessionRepository {
+    val setLogs = MutableStateFlow<List<de.martin.trainingsplan.domain.model.SetLog>>(emptyList())
+    override fun observeSetLogs(from: LocalDate, to: LocalDate) =
+        setLogs.map { l -> l.filter { !it.date.isBefore(from) && !it.date.isAfter(to) } }
+    override suspend fun addSetLog(s: de.martin.trainingsplan.domain.model.SetLog) { setLogs.value = setLogs.value + s }
+    override suspend fun deleteSetLog(id: String) { setLogs.value = setLogs.value.filterNot { it.id == id } }
     val shock = MutableStateFlow<List<ShockSession>>(emptyList())
     val ladder = MutableStateFlow<List<LadderSession>>(emptyList())
     val density = MutableStateFlow<List<DensityBlock>>(emptyList())

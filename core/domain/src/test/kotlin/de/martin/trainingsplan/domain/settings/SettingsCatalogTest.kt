@@ -110,4 +110,22 @@ class SettingsCatalogTest {
             assertThat(n > 0).isTrue()
         }
     }
+
+    @Test
+    fun `all counts can be set to one`() {
+        listOf(
+            SettingsCatalog.gtgTargetSets, SettingsCatalog.gtgMinSetsFulfilled, SettingsCatalog.gtgTechCheckN,
+            SettingsCatalog.ladderPushTopRung, SettingsCatalog.ladderPullTopRung, SettingsCatalog.ladderCount,
+            SettingsCatalog.densityDurationMin, SettingsCatalog.densitySetSizeBss, SettingsCatalog.densitySetSizePush,
+            SettingsCatalog.densitySetSizePull, SettingsCatalog.densitySetSizeSquat, SettingsCatalog.shockSets,
+            SettingsCatalog.shockReps, SettingsCatalog.setSizeMin, SettingsCatalog.bssSets,
+        ).forEach { k -> assertThat(k.validateAny(1), name = k.key).isTrue() }
+    }
+
+    @Test
+    fun `lowering the set target pulls fulfilled-at down with it`() {
+        val updates = SettingsCatalog.dependentUpdates(Settings.DEFAULTS, SettingsCatalog.gtgTargetSets, 1)
+        assertThat(updates[SettingsCatalog.gtgMinSetsFulfilled]).isEqualTo(1)
+        assertThat(SettingsCatalog.crossValidate(Settings.DEFAULTS, SettingsCatalog.gtgTargetSets, 1)).isTrue()
+    }
 }
