@@ -4,7 +4,6 @@
 > Nach jeder fertigen Einheit aktualisieren. Eine frische Sitzung muss allein hieraus weitermachen koennen.
 
 ## Aktuell
-Offen ist nur noch Einheit 5: APK aufs Handy installieren (WLAN-Verbindung noetig), danach Vertrag auf erledigt und Push nach Rueckfrage.
 
 ## Plan
 <!-- Einheiten in Reihenfolge, jede klein und pruefbar: "- [x] 1. Was | Beleg: welcher Test/Check".
@@ -15,10 +14,10 @@ Offen ist nur noch Einheit 5: APK aufs Handy installieren (WLAN-Verbindung noeti
 - [x] 3. Blockliste je Tagestyp (Auswahl und Reihenfolge) in der Fachlogik | Beleg: DayCompositionTest
 - [x] 4. Einstellungs-Screen "Einheiten zusammensetzen", Heute-Ansicht folgt der Reihenfolge | Beleg: AppSmokeTest
 - [x] 4b. Satzblock speichern (Tabelle set_log, DB v2), ausfuehren, im Verlauf und Export | Beleg: SetLogMigrationTest
-- [ ] 5. BAU-STATUS.md, check.ps1, Pruefer (/harness-abschluss), APK installieren | Beleg: check.ps1 Exit 0
+- [x] 5. BAU-STATUS.md, check.ps1, Pruefer (/harness-abschluss), APK installieren | Beleg: check.ps1 Exit 0
 
 ## Erledigt
-- 22.12.2026: Einheiten 1-4b, Commits 7ecdbbd..d09019a. check.ps1 Exit 0 (JAVA_HOME auf JDK 17), Pruefer: BESTANDEN.
+- 22.12.2026: Einheiten 1-4b, Commits 7ecdbbd..d09019a. check.ps1 Exit 0 (JAVA_HOME auf JDK 17), Pruefer: BESTANDEN. 0.9.0 auf dem Pixel 7 Pro installiert, DB auf v2 umgestellt (Kopie v1 vorhanden). Push steht aus.
 
 ## Entscheidungen
 - 22.12.2026: Nutzer waehlte "Mit freiem Satzblock" (Freigabe inkl. dieser Erweiterung).
