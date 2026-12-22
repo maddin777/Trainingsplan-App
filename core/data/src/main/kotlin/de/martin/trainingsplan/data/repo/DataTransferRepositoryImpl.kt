@@ -864,12 +864,13 @@ internal class CsvImporter(
                 if (!exists("bss_session", sessionId)) {
                     s.insert("bss_session", SQLiteDatabase.CONFLICT_ABORT, ContentValues().apply {
                         put("id", sessionId); put("date", date); put("stage_id", currentStage[bss] ?: error("Stufe BSS fehlt"))
-                        put("sets_planned", maxOf(3, idx)); putNull("reps_target"); putNull("rir"); put("status", "COMPLETED")
+                        put("sets_planned", idx); putNull("reps_target"); putNull("rir"); put("status", "COMPLETED")
                         put("started_at", at ?: dayStart(date)); if (at != null) put("ended_at", at) else putNull("ended_at")
                         put("created_at", now); put("updated_at", now)
                     })
                 }
                 if (id == null && has("SELECT 1 FROM bss_set WHERE session_id = ? AND side = ? AND idx = ?", sessionId, side, idx)) return skip(typ)
+                s.execSQL("UPDATE bss_session SET sets_planned = MAX(sets_planned, ?) WHERE id = ?", arrayOf<Any?>(idx, sessionId))
                 insert("bss_set", typ, ContentValues().apply {
                     put("id", id ?: Ids.newId()); put("session_id", sessionId); put("side", side); put("idx", idx)
                     put("reps", r["wdh_ist"]?.toIntOrNull()?.coerceIn(0, 100) ?: error("wdh_ist")); put("completed_at", at ?: dayStart(date))
@@ -877,7 +878,7 @@ internal class CsvImporter(
             }
             "SATZBLOCK_SATZ" -> {
                 val itemKey = r["eltern_id"]?.takeIf { it.startsWith("SET:") } ?: error("eltern_id")
-                val exerciseId = itemKey.split(':')[1]
+                val exerciseId = itemKey.removePrefix("SET:").substringBeforeLast('#')
                 if (!exists("exercise", exerciseId)) error("uebung")
                 val idx = r["satz_nr"]?.toIntOrNull()?.takeIf { it >= 1 } ?: error("satz_nr")
                 val (at, _) = instant(r)

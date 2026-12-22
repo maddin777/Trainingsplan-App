@@ -76,8 +76,8 @@ class SetBlockViewModel @Inject constructor(
     fun logSet() = viewModelScope.launch {
         mutex.withLock {
             val s = state.value ?: return@withLock
-            sets.logSet(date, s.block)
-            if (s.done + 1 < s.block.sets && s.block.restSec > 0) {
+            val done = sets.logSet(date, s.block) ?: return@withLock
+            if (done < s.block.sets && s.block.restSec > 0) {
                 timers.start(TimerKind.SET_REST, itemKey, s.block.restSec * 1000L)
             } else {
                 timers.cancel(TimerKind.SET_REST)

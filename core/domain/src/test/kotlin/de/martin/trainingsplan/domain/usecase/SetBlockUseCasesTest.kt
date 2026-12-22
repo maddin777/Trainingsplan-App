@@ -4,6 +4,7 @@ import assertk.assertThat
 import assertk.assertions.containsExactly
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
+import assertk.assertions.isNull
 import de.martin.trainingsplan.domain.time.FakeClock
 import de.martin.trainingsplan.domain.TestData
 import de.martin.trainingsplan.domain.model.DayItemStatus
@@ -15,7 +16,7 @@ import org.junit.jupiter.api.Test
 /** Freier Satzblock: Speichern je Satz, erledigt mit dem letzten Satz, zurücknehmbar. */
 class SetBlockUseCasesTest {
     private val date = TestData.MONDAY
-    private val key = "SET:ex-squat:2x10#1"
+    private val key = "SET:ex-squat#1"
     private val block = ProgramBlock.SetBlock(key, "ex-squat", sets = 2, reps = 10, restSec = 60, status = ItemStatus.OPEN)
     private val sessions = FakeSessionRepository()
     private val plans = FakePlanRepository(listOf(TestData.template()))
@@ -29,8 +30,8 @@ class SetBlockUseCasesTest {
         useCases.logSet(date, block)
         assertThat(sessions.setLogs.value.map { it.idx }).containsExactly(1)
         assertThat(status()!!.status).isEqualTo(ItemStatus.OPEN)
-        useCases.logSet(date, block)
-        useCases.logSet(date, block)
+        assertThat(useCases.logSet(date, block)).isEqualTo(2)
+        assertThat(useCases.logSet(date, block)).isNull()
         assertThat(sessions.setLogs.value.map { it.idx }).containsExactly(1, 2)
         assertThat(status()!!.status).isEqualTo(ItemStatus.DONE)
         assertThat(status()!!.volumePct).isEqualTo(50)

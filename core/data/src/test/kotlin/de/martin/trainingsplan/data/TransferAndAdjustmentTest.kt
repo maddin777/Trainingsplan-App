@@ -137,6 +137,9 @@ class TransferAndAdjustmentTest {
         QuickActivityUseCase(activities, clock, bus)("act-swimming")
         LogGtgSetUseCase(gtg, exercises, maxTests, settings, clock, bus)("ex-push")
         settings.set(SettingsCatalog.gtgTargetSets, 10)
+        SessionRepositoryImpl(db, clock).addSetLog(
+            de.martin.trainingsplan.domain.model.SetLog("set-1", today, "SET:ex-push#1", "ex-push", 1, 8, clock.now()),
+        )
 
         val json = transfer.exportJson(ExportScope.FULL, null, null)
         assertTrue(json.contains("\"format\": \"trainingsplan-app-export\""))
@@ -145,10 +148,13 @@ class TransferAndAdjustmentTest {
         val csv = transfer.exportCsv()
         assertTrue(csv.contains("FREMDEINHEIT"))
         assertTrue(csv.contains("SATZ_VERTEILT"))
+        assertTrue(json.contains("\"set_log\""))
+        assertTrue(csv.contains("SATZBLOCK_SATZ"))
 
         // Alle Daten löschen: Seed neu, Protokolle weg
         transfer.deleteAll()
         assertEquals(0, count("SELECT COUNT(*) FROM activity_entry"))
+        assertEquals(0, count("SELECT COUNT(*) FROM set_log"))
         assertEquals(6, count("SELECT COUNT(*) FROM activity_template"))
         assertEquals(1, count("SELECT COUNT(*) FROM user_profile WHERE onboarding_completed_at IS NULL"))
         assertEquals(5, settings.current()[SettingsCatalog.gtgTargetSets])
@@ -160,6 +166,7 @@ class TransferAndAdjustmentTest {
         transfer.import(json)
         assertEquals(1, count("SELECT COUNT(*) FROM activity_entry"))
         assertEquals(1, count("SELECT COUNT(*) FROM gtg_set"))
+        assertEquals(1, count("SELECT COUNT(*) FROM set_log"))
         assertEquals(10, settings.current()[SettingsCatalog.gtgTargetSets])
 
         // CSV-Import (Zusammenführen): vorhandene ids → übersprungen
@@ -167,6 +174,10 @@ class TransferAndAdjustmentTest {
         assertEquals(ImportKind.CSV, report.kind)
         assertEquals(0, report.inserted["FREMDEINHEIT"] ?: 0)
         assertTrue((report.skipped["FREMDEINHEIT"] ?: 0) >= 1)
+        // CSV bringt einen fehlenden Satzblock-Satz zurück
+        db.openHelper.writableDatabase.execSQL("DELETE FROM set_log")
+        transfer.import(csv)
+        assertEquals(1, count("SELECT COUNT(*) FROM set_log WHERE exercise_id = 'ex-push' AND item_key = 'SET:ex-push#1' AND reps = 8"))
 
         // fremde Datei → Abbruch, Bestand unverändert
         try {

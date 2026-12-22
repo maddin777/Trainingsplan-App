@@ -162,9 +162,10 @@ class EnumSetKey<E : Enum<E>>(
     }
 }
 
-class StringKey(key: String, group: SettingGroup, default: String?, leId: String, search: List<String> = emptyList()) :
-    SettingKey<String?>(key, group, default, leId, search) {
-    override fun validate(value: String?) = value == null || value.length <= 2000
+class StringKey(
+    key: String, group: SettingGroup, default: String?, leId: String, search: List<String> = emptyList(), val maxLength: Int = 2000,
+) : SettingKey<String?>(key, group, default, leId, search) {
+    override fun validate(value: String?) = value == null || value.length <= maxLength
     override fun encode(value: String?): JsonElement = value?.let { JsonPrimitive(it) } ?: JsonNull
     override fun decodeElement(element: JsonElement): Decoded<String?>? =
         if (element is JsonNull) Decoded(null) else element.jsonPrimitive.contentOrNull?.let { Decoded(it) }

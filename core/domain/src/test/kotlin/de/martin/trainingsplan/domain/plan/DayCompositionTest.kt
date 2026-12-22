@@ -51,7 +51,7 @@ class DayCompositionTest {
     @Test
     fun `own selection and order apply per day type only`() {
         val s = custom(DayType.LIGHT, listOf(squats, BlockSpec.Gtg))
-        assertThat(keys(build(mon.plusDays(2), DayType.LIGHT, s))).containsExactly("SET:ex-squat:2x10#1", "GTG")
+        assertThat(keys(build(mon.plusDays(2), DayType.LIGHT, s))).containsExactly("SET:ex-squat#1", "GTG")
         assertThat(keys(build(mon.plusDays(1), DayType.MEDIUM, s))).containsExactly("GTG", "DENSITY")
     }
 
@@ -59,7 +59,7 @@ class DayCompositionTest {
     fun `days before the change keep the old program`() {
         val s = custom(DayType.LIGHT, listOf(squats), from = mon.plusDays(4))
         assertThat(keys(build(mon.plusDays(2), DayType.LIGHT, s))).containsExactly("GTG", "TECH_CHECK")
-        assertThat(keys(build(mon.plusDays(4), DayType.LIGHT, s))).containsExactly("SET:ex-squat:2x10#1")
+        assertThat(keys(build(mon.plusDays(4), DayType.LIGHT, s))).containsExactly("SET:ex-squat#1")
     }
 
     @Test
@@ -72,17 +72,19 @@ class DayCompositionTest {
     }
 
     @Test
-    fun `stored history stays below the key limit and keeps the newest entry`() {
+    fun `long history keeps the oldest day unchanged and stays storable`() {
         var raw: String? = null
         repeat(200) { raw = DayComposition.store(raw, mon.plusDays(it.toLong()), listOf(squats, BlockSpec.Gtg)) }
-        assertThat(raw!!.length <= 2000).isTrue()
-        assertThat(raw!!.substringAfterLast('|').substringBefore('=')).isEqualTo(mon.plusDays(199).toString())
+        val key = SettingsCatalog.blocksHeavy
+        assertThat(key.validate(raw)).isTrue()
+        val s = settings(key.key to key.encodeAny(raw))
+        assertThat(DayComposition.of(s, DayType.HEAVY, mon)).containsExactly(squats, BlockSpec.Gtg)
     }
 
     @Test
     fun `identical set blocks get distinct keys`() {
         val p = build(mon, DayType.HEAVY, custom(DayType.HEAVY, listOf(squats, squats)))
-        assertThat(keys(p)).containsExactly("SET:ex-squat:2x10#1", "SET:ex-squat:2x10#2")
+        assertThat(keys(p)).containsExactly("SET:ex-squat#1", "SET:ex-squat#2")
     }
 
     @Test
@@ -100,9 +102,33 @@ class DayCompositionTest {
     fun `volume reduction applies to a set block`() {
         val s = custom(DayType.LIGHT, listOf(BlockSpec.Sets("ex-squat", 4, 10, 60)))
         val status = de.martin.trainingsplan.domain.model.DayItemStatus(
-            mon.plusDays(2), "SET:ex-squat:4x10#1", de.martin.trainingsplan.domain.model.ItemStatus.OPEN, volumePct = 50,
+            mon.plusDays(2), "SET:ex-squat#1", de.martin.trainingsplan.domain.model.ItemStatus.OPEN, volumePct = 50,
         )
         val block = build(mon.plusDays(2), DayType.LIGHT, s, statuses = listOf(status)).blocks.single() as ProgramBlock.SetBlock
         assertThat(block.sets).isEqualTo(2)
+    }
+
+    @Test
+    fun `medium and heavy take their own selection and order`() {
+        assertThat(keys(build(mon.plusDays(1), DayType.MEDIUM, custom(DayType.MEDIUM, listOf(BlockSpec.Density, squats, BlockSpec.Gtg)))))
+            .containsExactly("DENSITY", "SET:ex-squat#1", "GTG")
+        assertThat(keys(build(mon, DayType.HEAVY, custom(DayType.HEAVY, listOf(BlockSpec.Ladder, BlockSpec.Shock)))))
+            .containsExactly("LADDER", "SHOCK")
+    }
+
+    @Test
+    fun `default has no GTG for a day type excluded by the setting`() {
+        val s = Settings.DEFAULTS.with(SettingsCatalog.gtgDayTypes, setOf(DayType.HEAVY))
+        assertThat(DayComposition.of(s, DayType.LIGHT, mon)).containsExactly(BlockSpec.TechCheck)
+    }
+
+    @Test
+    fun `deactivated exercise keeps its block on days that have progress`() {
+        val s = custom(DayType.LIGHT, listOf(BlockSpec.Sets("ex-gone", 2, 10, 60)))
+        assertThat(keys(build(mon.plusDays(2), DayType.LIGHT, s))).isEqualTo(emptyList<String>())
+        val row = de.martin.trainingsplan.domain.model.DayItemStatus(
+            mon.plusDays(2), "SET:ex-gone#1", de.martin.trainingsplan.domain.model.ItemStatus.OPEN,
+        )
+        assertThat(keys(build(mon.plusDays(2), DayType.LIGHT, s, statuses = listOf(row)))).containsExactly("SET:ex-gone#1")
     }
 }

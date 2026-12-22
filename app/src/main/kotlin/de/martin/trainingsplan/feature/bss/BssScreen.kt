@@ -41,7 +41,6 @@ import de.martin.trainingsplan.R
 import de.martin.trainingsplan.domain.model.BssSession
 import de.martin.trainingsplan.domain.model.SessionStatus
 import de.martin.trainingsplan.domain.model.Side
-import de.martin.trainingsplan.domain.plan.DayProgramBuilder
 import de.martin.trainingsplan.domain.plan.ProgramBlock
 import de.martin.trainingsplan.domain.settings.SettingsCatalog
 import de.martin.trainingsplan.domain.time.AppClock
@@ -77,7 +76,7 @@ class BssViewModel @Inject constructor(
     val state: StateFlow<BssUi?> = combine(bss.observe(date), observeContext(date, date)) { list, ctx ->
         val block = ctx.program(date).startable.filterIsInstance<ProgramBlock.Bss>().firstOrNull()
         val session = list.firstOrNull { it.status == SessionStatus.RUNNING } ?: list.firstOrNull()
-        BssUi(session?.setsPlanned ?: block?.setsPerSide ?: DayProgramBuilder.BSS_SETS_PER_SIDE, session, ctx.settings[SettingsCatalog.rirAsk])
+        BssUi(session?.setsPlanned ?: block?.setsPerSide ?: ctx.settings[SettingsCatalog.bssSets], session, ctx.settings[SettingsCatalog.rirAsk])
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** Erster Tipp legt die Einheit an (/PF3060/: jeder Schritt sofort gespeichert). */

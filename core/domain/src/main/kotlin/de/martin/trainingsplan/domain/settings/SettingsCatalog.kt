@@ -198,9 +198,9 @@ object SettingsCatalog {
     val bssLegRule = BoolKey("bss.legrule", LADDER, true, "", listOf("Split Squats", "Beine"))
 
     /** Eigene Blockliste je Tagestyp, siehe `DayComposition`; null = Standard. */
-    val blocksHeavy = StringKey("plan.blocks.heavy", INTERNAL, null, "")
-    val blocksMedium = StringKey("plan.blocks.medium", INTERNAL, null, "")
-    val blocksLight = StringKey("plan.blocks.light", INTERNAL, null, "")
+    val blocksHeavy = StringKey("plan.blocks.heavy", INTERNAL, null, "", maxLength = 1_000_000)
+    val blocksMedium = StringKey("plan.blocks.medium", INTERNAL, null, "", maxLength = 1_000_000)
+    val blocksLight = StringKey("plan.blocks.light", INTERNAL, null, "", maxLength = 1_000_000)
 
     /** Alle skalaren Schlüssel in Katalogreihenfolge. */
     val all: List<SettingKey<*>> = listOf(

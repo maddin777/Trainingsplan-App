@@ -23,14 +23,16 @@ class SetBlockUseCases @Inject constructor(
     fun observe(date: LocalDate, itemKey: String): Flow<List<SetLog>> =
         sessionRepo.observeSetLogs(date, date).map { l -> l.filter { it.itemKey == itemKey }.sortedBy { it.idx } }
 
-    /** Nächsten Satz speichern; mit dem letzten Satz gilt der Block als erledigt. */
-    suspend fun logSet(date: LocalDate, block: ProgramBlock.SetBlock) {
+    /** Nächsten Satz speichern; liefert die neue Anzahl (null = schon alle). Mit dem letzten gilt der Block als erledigt. */
+    suspend fun logSet(date: LocalDate, block: ProgramBlock.SetBlock): Int? {
         val done = observe(date, block.itemKey).first()
-        if (done.size >= block.sets) return
+        if (done.size >= block.sets) return null
         val idx = (done.maxOfOrNull { it.idx } ?: 0) + 1
         sessionRepo.addSetLog(SetLog(Ids.newId(), date, block.itemKey, block.exerciseId, idx, block.reps, clock.now()))
-        if (done.size + 1 >= block.sets) setStatus(date, block.itemKey, ItemStatus.DONE)
+        // Die Statuszeile hält den Block auch dann am Tag, wenn die Übung später deaktiviert wird.
+        setStatus(date, block.itemKey, if (done.size + 1 >= block.sets) ItemStatus.DONE else ItemStatus.OPEN)
         bus.emit(DomainEvent.SessionChanged(date))
+        return done.size + 1
     }
 
     suspend fun undoLast(date: LocalDate, itemKey: String) {

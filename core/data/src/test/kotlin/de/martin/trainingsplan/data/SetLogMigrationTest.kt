@@ -41,7 +41,7 @@ class SetLogMigrationTest {
             c.moveToFirst()
             assertEquals("1", c.getString(0))
         }
-        db.sessionDao().insertSetLog(SetLogEntity("a", "2026-12-22", "SET:x:2x10#1", "x", 1, 10, 0))
+        db.sessionDao().insertSetLog(SetLogEntity("a", "2026-12-22", "SET:x#1", "x", 1, 10, 0))
         assertEquals(1, db.sessionDao().observeSetLogs("2026-12-22", "2026-12-22").first().size)
         assertEquals(2, db.openHelper.writableDatabase.version)
         db.close()

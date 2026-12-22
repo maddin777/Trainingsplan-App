@@ -53,7 +53,6 @@ object DayComposition {
     }
 
     private const val DEFAULT_MARK = "*"
-    private const val MAX_LENGTH = 2000
 
     /** Verlauf „ab Datum = Bausteine", aufsteigend; gespeichert als „datum=liste|datum=liste". */
     private fun history(raw: String?): List<Pair<LocalDate, String>> = raw.orEmpty().split('|').mapNotNull { e ->
@@ -72,15 +71,14 @@ object DayComposition {
 
     /** Bausteine, die für diesen Tagestyp am Tag `date` gelten. Frühere Tage behalten ihren Stand. */
     fun of(settings: Settings, type: DayType, date: LocalDate): List<BlockSpec> =
-        entry(settings, type, date)?.let { decode(it) } ?: default(type)
+        entry(settings, type, date)?.let { decode(it) }
+            ?: default(type).filter { it != BlockSpec.Gtg || type in settings[SettingsCatalog.gtgDayTypes] }
 
     /** Neuer gespeicherter Wert: gilt ab `from`; `blocks == null` = wieder Standard. */
     fun store(raw: String?, from: LocalDate, blocks: List<BlockSpec>?): String {
         val kept = history(raw).filter { it.first.isBefore(from) }.toMutableList()
         kept += from to (blocks?.let { encode(it) } ?: DEFAULT_MARK)
-        fun joined() = kept.joinToString("|") { "${it.first}=${it.second}" }
-        while (kept.size > 1 && joined().length > MAX_LENGTH) kept.removeAt(0)
-        return joined()
+        return kept.joinToString("|") { "${it.first}=${it.second}" }
     }
 
     fun encode(blocks: List<BlockSpec>): String = blocks.joinToString(";") { b ->

@@ -135,8 +135,6 @@ object DayProgramBuilder {
             return DayProgram(input.date, eff, input.isDeload, f, blocks, dropped(input, blocks))
         }
         val specs = DayComposition.of(s, type, input.date)
-        // Eigene Zusammenstellung gilt wörtlich; beim Standard filtert zusätzlich /LE335/.
-        val gtgAllowed = DayComposition.isCustom(s, type, input.date) || type in s[SettingsCatalog.gtgDayTypes]
         val shockId = if (BlockSpec.Shock in specs) {
             shockExercise(input)?.let { rowOf(ItemKeys.SHOCK)?.overrideExerciseId ?: it }
         } else {
@@ -147,7 +145,7 @@ object DayProgramBuilder {
 
         specs.forEach { spec ->
             when (spec) {
-                BlockSpec.Gtg -> if (gtgAllowed) {
+                BlockSpec.Gtg -> {
                     val target = GtgTarget.compute(s, f.gtgSetsPct)
                     val items = gtgExercises(input.exercises).map { ex -> GtgItem(ex.id, target, statusOf(ItemKeys.gtg(ex.id))) }
                     if (items.isNotEmpty()) blocks += ProgramBlock.Gtg(items)
@@ -184,11 +182,13 @@ object DayProgramBuilder {
                     )
                 }
                 BlockSpec.TechCheck -> blocks += ProgramBlock.TechCheck(statusOf(ItemKeys.TECH_CHECK))
-                is BlockSpec.Sets -> if (input.exercises.any { it.id == spec.exerciseId && it.active }) {
-                    val base = ItemKeys.sets(spec.exerciseId, spec.sets, spec.reps)
+                is BlockSpec.Sets -> {
+                    val base = ItemKeys.sets(spec.exerciseId)
                     val n = seenSets.merge(base, 1, Int::plus)!!
                     val itemKey = "$base#$n"
-                    blocks += ProgramBlock.SetBlock(
+                    // Deaktivierte Übungen fallen weg, begonnene Tage behalten ihren Block.
+                    val active = input.exercises.any { it.id == spec.exerciseId && it.active }
+                    if (active || rowOf(itemKey) != null) blocks += ProgramBlock.SetBlock(
                         itemKey = itemKey,
                         exerciseId = spec.exerciseId,
                         sets = VolumeFactors.scale(spec.sets, pctOf(itemKey, f.bssSetsPct)),
