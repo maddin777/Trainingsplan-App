@@ -4,6 +4,7 @@
 > Nach jeder fertigen Einheit aktualisieren. Eine frische Sitzung muss allein hieraus weitermachen koennen.
 
 ## Aktuell
+Offen ist nur noch Einheit 5: APK aufs Handy installieren (WLAN-Verbindung noetig), danach Vertrag auf erledigt und Push nach Rueckfrage.
 
 ## Plan
 <!-- Einheiten in Reihenfolge, jede klein und pruefbar: "- [x] 1. Was | Beleg: welcher Test/Check".
@@ -17,6 +18,7 @@
 - [ ] 5. BAU-STATUS.md, check.ps1, Pruefer (/harness-abschluss), APK installieren | Beleg: check.ps1 Exit 0
 
 ## Erledigt
+- 22.12.2026: Einheiten 1-4b, Commits 7ecdbbd..d09019a. check.ps1 Exit 0 (JAVA_HOME auf JDK 17), Pruefer: BESTANDEN.
 
 ## Entscheidungen
 - 22.12.2026: Nutzer waehlte "Mit freiem Satzblock" (Freigabe inkl. dieser Erweiterung).
