@@ -32,7 +32,8 @@ wenn du in dem Bereich arbeitest:
    Typpruefung, Lint, Build, Screenshot-Vergleich. "Sollte jetzt gehen" ist kein Beleg.
    Bei aktivem Vertrag prueft das Stop-Gate die Checks selbst.
 4. **Bauen und Pruefen trennen.** Vor dem Abschluss `/harness-abschluss`: ein separater
-   Pruefer-Agent (`harness-pruefer`) sucht nach Fehlern.
+   Pruefer-Agent (`harness-pruefer`) sucht nach Fehlern, bei riskantem Code zusaetzlich
+   `harness-stille-fehler` nach verschluckten.
 5. **Ausgaenge.** Derselbe Fehler zweimal -> aufhoeren, unter "Blockiert" eintragen, Nutzer fragen.
    Keine endlosen Reparaturschleifen. Rueckfragen mitten in einer Vertragsaufgabe moeglichst
    ueber AskUserQuestion stellen (beendet den Zug nicht); haelt das Stop-Gate eine bewusste

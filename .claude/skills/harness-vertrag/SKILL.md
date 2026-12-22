@@ -46,6 +46,10 @@ Abschnitt `## Plan` in `.harness/PROGRESS.md`, eine Zeile pro Einheit:
 - Einheiten klein (je eine abgeschlossene, pruefbare Aenderung, ideal ein Commit).
 - Reihenfolge so, dass frueh etwas Pruefbares entsteht (Test zuerst, dann Umsetzung).
 - Letzte Einheit: Gesamt-Checks + `/harness-abschluss`.
+- Vorher pruefen: Unter `## Plan` darf kein Plan eines frueheren Vertrags mehr stehen (sonst nach
+  `## Archiv` verschieben). Die Harness liest nur den ersten `###`-Abschnitt, alte `[x]`-Zeilen
+  davor oder darin loesen sonst Fehlalarme am Haltepunkt aus.
+- Bei Oberflaechen-Aufgaben eine Einheit "Screenshot-Durchlauf am Geraet" einplanen.
 
 ## 5. Vorlegen und auf Freigabe warten
 Dem Nutzer kompakt zeigen (keine ganzen Dateien):
