@@ -192,7 +192,6 @@
     <string name="settings_invalid">Wert nicht zulässig – nicht gespeichert.</string>
     <string name="settings_tables">Weitere Einstellungen dieser Gruppe</string>
     <string name="settings_value_off">aus</string>
-    <string name="settings_table_entry">Listen-Einstellung /%1$s/ – Bearbeitung folgt in einem späteren Meilenstein</string>
     <string name="settings_value_default">Standard</string>
     <string name="dialog_reset_group_title">Gruppe zurücksetzen?</string>
     <string name="dialog_reset_group_text">Alle Einstellungen der Gruppe „%1$s“ auf Standard zurücksetzen?</string>
@@ -236,4 +235,11 @@
     <string name="setblock_undo">Letzten Satz zurücknehmen</string>
     <string name="timer_set_rest_label">Pause</string>
     <string name="day_setblock_row">%1$s: %2$d Sätze × %3$d Wdh.</string>
+    <string name="settings_open_week_plan">Tagestypen der Wochentage bearbeiten</string>
+    <string name="settings_open_density">Dichteblock-Übung je mittlerem Tag wählen</string>
+    <string name="settings_open_shock">Schock-Übung je schwerem Tag wählen</string>
+    <string name="settings_open_set_size">Satzgröße je Übung festlegen (Übung antippen)</string>
+    <string name="settings_open_gtg">Übungen für verteilte Sätze ein- und ausschalten</string>
+    <string name="settings_open_progression">Aktuelle Stufe und eigene Übungen bearbeiten</string>
+    <string name="settings_program_start">Programm-Startdatum</string>
 </resources>

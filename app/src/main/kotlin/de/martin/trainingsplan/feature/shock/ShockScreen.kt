@@ -91,6 +91,7 @@ class ShockViewModel @Inject constructor(
     exerciseRepo: ExerciseRepository,
     val timers: TimerController,
     private val liveCounter: de.martin.trainingsplan.domain.usecase.ShockLiveCounterUseCase,
+    private val adjustBlock: de.martin.trainingsplan.domain.usecase.AdjustBlockUseCase,
 ) : ViewModel() {
     private val date = clock.today()
     private val block = MutableStateFlow<ProgramBlock.Shock?>(null)
@@ -143,7 +144,11 @@ class ShockViewModel @Inject constructor(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    fun select(id: String) { selected.value = id }
+    /** Gilt für heute: auch „Heute" zeigt die gewählte Übung. */
+    fun select(id: String) {
+        selected.value = id
+        viewModelScope.launch { adjustBlock.replaceExercise(date, de.martin.trainingsplan.domain.model.ItemKeys.SHOCK, id) }
+    }
 
     fun start() = viewModelScope.launch {
         val s = state.value ?: return@launch

@@ -1,6 +1,6 @@
 # BAU-STATUS – Trainingsplan-App „Dreckige Methode der Sowjets"
 
-Stand: 22.12.2026 · Grundlage: `Pflichtenheft.md` (v1.1), `Lastenheft.md` (v1.4) · App-Version `0.9.0` (versionCode 6)
+Stand: 23.12.2026 · Grundlage: `Pflichtenheft.md` (v1.1), `Lastenheft.md` (v1.4) · App-Version `0.9.1` (versionCode 7)
 
 ## M8 Robustheit + Wunsch-Umfang (/PF9090/) – 22.11.2026
 
@@ -69,6 +69,11 @@ Neue Tests:
    Alternativ an einem anderen Ort ablegen und mit `.\gradlew.bat assembleRelease -PkeystoreProperties=D:/Sicher/keystore.properties` angeben.
 4. `.\gradlew.bat assembleRelease --offline` → `app\build\outputs\apk\release\app-release.apk` (signiert). Ohne Datei entsteht wie bisher `app-release-unsigned.apk`.
 5. `versionCode` in `app/build.gradle.kts` vor jedem verteilten Build erhöhen (jetzt 5).
+
+## Änderung 23.12.2026 (0.9.1)
+
+- **Fehler behoben:** Die im Dichteblock bzw. in der Schockmethode gewählte Übung wird jetzt für den Tag gespeichert und erscheint in **Heute** (vorher nur im Screen gemerkt).
+- **Listen-Einstellungen:** Die Platzhalter „folgt in einem späteren Meilenstein" sind durch Verknüpfungen zu den Editoren ersetzt (Wochenplan bzw. Übungen); Programm-Startdatum ist unter Wochenplan änderbar.
 
 ## Änderung 22.12.2026: Einheiten selbst zusammensetzen (Version 0.9.0)
 

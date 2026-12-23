@@ -155,6 +155,45 @@ class AppSmokeTest {
         }
     }
 
+    /** Die im Dichteblock gewählte Übung gilt auch in „Heute". */
+    @Test
+    fun densityExerciseChoiceShowsOnToday() {
+        skipOnboarding()
+        rule.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText("Tagestyp ändern"))
+        rule.onNodeWithText("Tagestyp ändern").performClick()
+        waitFor(hasText("Mittel", ignoreCase = true))
+        rule.onAllNodesWithText("Mittel", ignoreCase = true).onFirst().performClick()
+        listOf("Bulgarian Split Squats", "Liegestütze").forEach { name ->
+            rule.waitUntil(20_000) {
+                runCatching { rule.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText("Dichteblock")) }.isSuccess
+            }
+            rule.onNodeWithText("Dichteblock").performClick()
+            waitForText("Starten")
+            rule.onNode(hasText(name) and androidx.compose.ui.test.hasClickAction()).performScrollTo().performClick()
+            rule.onAllNodes(hasContentDescription("Zurück")).onFirst().performClick()
+            rule.waitUntil(20_000) {
+                runCatching { rule.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText("$name · ", substring = true)) }.isSuccess
+            }
+        }
+    }
+
+    /** Listen-Einstellungen führen zu ihren Editoren; Programm-Startdatum ist änderbar. */
+    @Test
+    fun weekPlanGroupLinksToEditors() {
+        skipOnboarding()
+        rule.onAllNodesWithText("Einstellungen").onFirst().performClick()
+        waitForText("G01", substring = true)
+        rule.onNodeWithText("G01", substring = true).performClick()
+        waitForText("Einheiten zusammensetzen")
+        rule.onNode(hasScrollAction()).performScrollToNode(hasText("Programm-Startdatum"))
+        rule.onNodeWithText("Programm-Startdatum").performClick()
+        waitForText("Speichern")
+        rule.onNodeWithText("Speichern").performClick()
+        rule.onNode(hasScrollAction()).performScrollToNode(hasText("Tagestypen der Wochentage bearbeiten"))
+        rule.onNodeWithText("Tagestypen der Wochentage bearbeiten").performClick()
+        waitForText("Wochenplan bearbeiten")
+    }
+
     @Test
     fun reliabilityAndTableEditorsAreReachable() {
         skipOnboarding()

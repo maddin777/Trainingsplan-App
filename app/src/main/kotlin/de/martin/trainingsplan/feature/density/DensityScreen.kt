@@ -42,6 +42,7 @@ import de.martin.trainingsplan.domain.density.DensityEngine
 import de.martin.trainingsplan.domain.model.DensityBlock
 import de.martin.trainingsplan.domain.model.DensitySet
 import de.martin.trainingsplan.domain.model.Exercise
+import de.martin.trainingsplan.domain.model.ItemKeys
 import de.martin.trainingsplan.domain.model.SessionStatus
 import de.martin.trainingsplan.domain.model.TimerKind
 import de.martin.trainingsplan.domain.model.TimerRunState
@@ -52,6 +53,7 @@ import de.martin.trainingsplan.domain.repo.ExerciseRepository
 import de.martin.trainingsplan.domain.settings.Settings
 import de.martin.trainingsplan.domain.settings.SettingsCatalog
 import de.martin.trainingsplan.domain.time.AppClock
+import de.martin.trainingsplan.domain.usecase.AdjustBlockUseCase
 import de.martin.trainingsplan.domain.usecase.DensityUseCases
 import de.martin.trainingsplan.domain.usecase.ObservePlanContextUseCase
 import de.martin.trainingsplan.feature.session.AbortDialog
@@ -100,6 +102,7 @@ class DensityViewModel @Inject constructor(
     private val observeContext: ObservePlanContextUseCase,
     exerciseRepo: ExerciseRepository,
     val timers: TimerController,
+    private val adjustBlock: AdjustBlockUseCase,
 ) : ViewModel() {
     private val date = clock.today()
     private val draft = MutableStateFlow<DensityBlock?>(null)
@@ -165,6 +168,8 @@ class DensityViewModel @Inject constructor(
 
     fun selectExercise(id: String) = viewModelScope.launch {
         val d = draft.value ?: return@launch
+        // Gilt für heute: auch „Heute", Verlauf und Widget zeigen die gewählte Übung.
+        adjustBlock.replaceExercise(date, ItemKeys.DENSITY, id)
         prepare(id, d.durationPlannedS / 60)
     }
 

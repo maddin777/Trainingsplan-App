@@ -153,6 +153,7 @@ fun SettingsGroupScreen(
     vm: SettingsGroupViewModel = hiltViewModel(),
 ) {
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val programStart by vm.programStart.collectAsStateWithLifecycle()
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val invalid = stringResource(R.string.settings_invalid)
@@ -224,16 +225,22 @@ fun SettingsGroupScreen(
                     }
                     else -> Unit
                 }
-                val withEditor = setOf(SettingGroup.APPOINTMENTS, SettingGroup.REMINDERS, SettingGroup.ACTIVITIES, SettingGroup.DATA)
-                val remaining = tables.filter { vm.group !in withEditor }
-                items(remaining, key = { it.leId }) { t ->
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp)) {
-                            // TODO(M5–M8): eigene Editoren je Tabelle (Speicher: t.storage); Wochenplan/Übungen über eigene Screens.
-                            Text(stringResource(R.string.settings_table_entry, t.leId), style = MaterialTheme.typography.bodyMedium)
-                        }
+                // Listen-Einstellungen, die in eigenen Screens bearbeitet werden: je Ziel eine Karte.
+                val editors: List<Pair<Int, Any>> = when (vm.group) {
+                    SettingGroup.WEEK_PLAN -> listOf(R.string.settings_open_week_plan to de.martin.trainingsplan.ui.nav.WeekEditRoute)
+                    SettingGroup.DENSITY -> listOf(R.string.settings_open_density to de.martin.trainingsplan.ui.nav.WeekEditRoute)
+                    SettingGroup.SHOCK -> listOf(R.string.settings_open_shock to de.martin.trainingsplan.ui.nav.WeekEditRoute)
+                    SettingGroup.SET_SIZE -> listOf(R.string.settings_open_set_size to de.martin.trainingsplan.ui.nav.ExercisesRoute)
+                    SettingGroup.GTG -> listOf(R.string.settings_open_gtg to de.martin.trainingsplan.ui.nav.ExercisesRoute)
+                    SettingGroup.PROGRESSION -> listOf(R.string.settings_open_progression to de.martin.trainingsplan.ui.nav.ExercisesRoute)
+                    else -> emptyList()
+                }
+                items(editors, key = { it.first }) { (label, route) ->
+                    Card(Modifier.fillMaxWidth().clickable { onOpenRoute(route) }) {
+                        Text(stringResource(label), Modifier.padding(12.dp))
                     }
                 }
+                if (vm.group == SettingGroup.WEEK_PLAN) item { ProgramStartCard(programStart) { vm.setProgramStart(it) } }
             }
             item {
                 OutlinedButton(onClick = { confirmReset = true }, Modifier.fillMaxWidth().padding(top = 8.dp)) {
@@ -402,3 +409,32 @@ private fun SettingEditor(key: SettingKey<*>, s: Settings, onChange: (Any?) -> U
         is InstantKey -> Unit
     }
 }
+
+/** /LE090/ Programm-Startdatum: ab hier zählen die Programmwochen (Deload, Wechsel im Wochenplan). */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun ProgramStartCard(start: java.time.LocalDate?, onSelect: (java.time.LocalDate) -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth().clickable { open = start != null }) {
+        Column(Modifier.padding(12.dp)) {
+            Text(stringResource(R.string.settings_program_start), style = MaterialTheme.typography.bodyLarge)
+            if (start != null) Text(de.martin.trainingsplan.ui.components.Formats.date(start), style = MaterialTheme.typography.titleMedium)
+        }
+    }
+    if (open && start != null) {
+        // Der Kalender rechnet in UTC-Tagen.
+        val state = androidx.compose.material3.rememberDatePickerState(initialSelectedDateMillis = start.toEpochDay() * DAY_MS)
+        androidx.compose.material3.DatePickerDialog(
+            onDismissRequest = { open = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    state.selectedDateMillis?.let { onSelect(java.time.LocalDate.ofEpochDay(it.floorDiv(DAY_MS))) }
+                    open = false
+                }) { Text(stringResource(R.string.composition_save)) }
+            },
+            dismissButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.action_cancel)) } },
+        ) { androidx.compose.material3.DatePicker(state = state) }
+    }
+}
+
+private const val DAY_MS = 86_400_000L
