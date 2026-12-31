@@ -38,6 +38,10 @@ Wer baut, urteilt nicht selbst ueber "fertig".
    (beobachteter Fehlalarm, 26.11.2026).
    Bei Arbeit an einer Oberflaeche: vorher einen Screenshot-Durchlauf am Geraet machen
    (z. B. `adb exec-out screencap`) - Layout-Fehler zeigen weder Tests noch Pruefer.
+   **Fehlerlog:** Gab es waehrend des Vertrags ein `DURCHGEFALLEN` oder eine Korrektur, die nicht
+   geholfen hat, muss dazu eine Zeile in `.harness/FEHLERLOG.md` stehen (Skill `/harness-fehler`).
+   Fehlt sie, erst nachtragen, vorher den Vertrag nicht schliessen. Hat der Nutzer der
+   Harness-Aenderung noch nicht zugestimmt, sie dort als "vorgeschlagen" eintragen und ihm nennen.
 5. **Vertrag schliessen:** `status: erledigt` im ```harness-Block (die Harness fragt
    dafuer beim Nutzer nach - das ist gewollt).
 6. **Commit**, wenn das Projekt git nutzt: eine Einheit, eine Nachricht. Kein Push ohne

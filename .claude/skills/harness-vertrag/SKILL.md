@@ -15,6 +15,10 @@ ausser an CONTRACT.md, PROGRESS.md und FEHLERLOG.md. Die Planungsphase ist also 
 ## 1. Groesse pruefen
 Eine Frage oder ein Einzeiler braucht keinen Vertrag - dann sag das und arbeite ohne.
 
+**Neuer Vertrag, neue Sitzung:** Wurde in dieser Sitzung schon ein Vertrag umgesetzt, den Stand in
+`.harness/PROGRESS.md` sichern und dem Nutzer vor dem Entwurf eine frische Sitzung vorschlagen. Sie
+arbeitet allein aus den Dateien weiter, eine lange Sitzung verliert beim Zusammenfassen Details.
+
 ## 2. Verstehen, ohne zu aendern
 Projektkarte in CLAUDE.md und betroffenen Code lesen. Unklarheiten sammeln, nicht raten.
 
@@ -25,6 +29,9 @@ Felder im ```harness-Block von `.harness/CONTRACT.md`, `status: entwurf`:
 - `scope`: Globs der Dateien, die geaendert werden duerfen - so eng wie moeglich.
 - `nie`: Globs, die tabu sind (zusaetzlich zu `geschuetzt` in .harness/config.json).
 - `fertig_wenn`: pruefbare Kriterien. Mindestens eines muss **jetzt rot** sein.
+  Vorher fragen: Welche Ausfaelle wuerde ein Fachmann hier provozieren (Neustart, kein Netz, voller
+  Speicher, Abbruch mittendrin ...), und was belegt das ausser Claude selbst? Die wichtigsten
+  werden eigene Kriterien.
 - `checks`: Shell-Befehle, Exit-Code 0 = gruen (Tests, Typpruefung, Lint, Build, Datenpruefung).
 - `haltepunkte`: wo Claude nach einer Einheit anhaelt und auf "weiter" wartet:
   `keine` | `jede_einheit` | Einheitsnummern (`2, 4`). Hat der Nutzer nichts gesagt, einen
@@ -45,6 +52,9 @@ Abschnitt `## Plan` in `.harness/PROGRESS.md`, eine Zeile pro Einheit:
 
 - Einheiten klein (je eine abgeschlossene, pruefbare Aenderung, ideal ein Commit).
 - Reihenfolge so, dass frueh etwas Pruefbares entsteht (Test zuerst, dann Umsetzung).
+- Riskanteste Einheit benennen. Direkt nach ihrer Umsetzung, vor dem Abhaken, den Agenten
+  `harness-stille-fehler` auf ihre Aenderungen ansetzen, nicht erst beim Abschluss. Auslassen nur
+  bei reinen Oberflaechen-, Text- oder Konfigurationsaenderungen.
 - Letzte Einheit: Gesamt-Checks + `/harness-abschluss`.
 - Vorher pruefen: Unter `## Plan` darf kein Plan eines frueheren Vertrags mehr stehen (sonst nach
   `## Archiv` verschieben). Die Harness liest nur den ersten `###`-Abschnitt, alte `[x]`-Zeilen
@@ -61,7 +71,7 @@ Scope:       ...            Nie: ...
 Fertig wenn: ...
 Checks:      <befehl> -> jetzt Exit <n> (<kurz warum>)
 Haltepunkte: <keine | jede Einheit | nach 2, 4> (<Begruendung des Vorschlags>)
-Plan:        1. ... | Beleg: ...
+Plan:        1. ... | Beleg: ...   (riskanteste Einheit mit "⚠" markieren)
              2. ...   (Haltepunkte im Plan mit "⏸" markieren)
 Annahmen:    ...            Offene Fragen: ...
 ```

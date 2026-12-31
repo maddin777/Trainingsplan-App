@@ -42,4 +42,7 @@ wenn du in dem Bereich arbeitest:
    (sed, echo >, Kopie, anderes Tool) ausweichen - Nutzer fragen.
 7. **Fehler werden Harness.** Ging etwas schief: `/harness-fehler` - Ursache als fehlende
    Sicht, fehlendes Werkzeug oder fehlender Check einordnen und die Harness aendern, nicht nur den Lauf.
+8. **Erst nachstellen, dann beheben.** Fehler am Geraet oder Live-System: erst messen oder mit einer
+   eigenen Probe nachstellen, dann beheben und mit derselben Probe belegen, erst dann den Nutzer
+   testen lassen. Handproben buendeln und nur verlangen, was Werkzeug oder Probe nicht koennen.
 <!-- harness:end -->
